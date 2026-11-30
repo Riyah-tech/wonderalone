@@ -1,0 +1,4677 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wonderall — Creative Social Media Studio</title>
+<meta name="description" content="Wonderall bantu bisnismu tampil rapi, relevan, dan dilirik di sosial media: kalender konten, desain feed, video pendek, hingga laporan bulanan yang gampang dibaca.">
+
+<!-- Google Fonts: Plus Jakarta Sans (Display & Body), Instrument Serif (Editorial Italic), JetBrains Mono (Data & Status) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+<style>
+/* ==========================================================================
+   WONDERALL DESIGN SYSTEM — Clean Editorial Studio + Soft Tactile Bento
+   Palet Utama: Alabaster Light / Studio Night Dark, Violet (#5B2EFF),
+   Lime (#D9F45B), & Footer Dark Indigo (#121024)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  /* Canvas & Surfaces */
+  --bg: #FAFAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F2F2F7;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.93);
+
+  /* Typography Ink */
+  --ink: #121024;
+  --ink-soft: #53516B;
+  --ink-muted: #7C7A94;
+
+  /* Borders & Elevation */
+  --bd: rgba(18, 16, 36, 0.09);
+  --bd-strong: rgba(18, 16, 36, 0.16);
+  --sh-xs: 0 1px 2px rgba(18, 16, 36, 0.04);
+  --sh-sm: 0 2px 10px -2px rgba(18, 16, 36, 0.06), 0 1px 2px rgba(18, 16, 36, 0.04);
+  --sh-md: 0 14px 34px -8px rgba(18, 16, 36, 0.09), 0 2px 6px -1px rgba(18, 16, 36, 0.04);
+  --sh-lg: 0 24px 56px -14px rgba(18, 16, 36, 0.14), 0 4px 12px -2px rgba(18, 16, 36, 0.04);
+
+  /* Brand Accents */
+  --violet: #5B2EFF;
+  --violet-dk: #471EE6;
+  --violet-soft: rgba(91, 46, 255, 0.10);
+  --lime: #D9F45B;
+  --lime-dk: #C8E642;
+  --dark-indigo: #121024;
+  --dark-indigo-card: #1A1733;
+  --good: #10B981;
+  --good-ink: #0F7656;
+  --good-bg: rgba(16, 185, 129, 0.12);
+  --bad: #D92D20;
+  --bad-bg: rgba(217, 45, 32, 0.09);
+
+  /* Accent Soft Tints for Bento Cards */
+  --tint-lilac: #F3EEFF;
+  --tint-sky: #EEF8FF;
+  --tint-blush: #FFF1F7;
+  --tint-lime: #F7FCE3;
+
+  /* Typography */
+  --f-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Hero Dot Grid */
+  --dot: rgba(18, 16, 36, 0.11);
+}
+
+/* Studio Night — Dark Mode Tokens */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0A14;
+  --surface: #141224;
+  --surface-2: #1C1933;
+  --surface-glass: rgba(20, 18, 36, 0.80);
+  --surface-glass-strong: rgba(20, 18, 36, 0.94);
+
+  --ink: #F5F5FA;
+  --ink-soft: #AAA7C4;
+  --ink-muted: #787594;
+
+  --bd: rgba(245, 245, 250, 0.09);
+  --bd-strong: rgba(245, 245, 250, 0.18);
+  --sh-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --sh-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.38);
+  --sh-md: 0 16px 38px -10px rgba(0, 0, 0, 0.52);
+  --sh-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.68);
+
+  --violet: #7956FF;
+  --violet-dk: #653EFF;
+  --violet-soft: rgba(121, 86, 255, 0.18);
+  --good-ink: #34D399;
+  --good-bg: rgba(52, 211, 153, 0.14);
+  --bad: #F87171;
+  --bad-bg: rgba(248, 113, 113, 0.14);
+
+  --tint-lilac: rgba(121, 86, 255, 0.11);
+  --tint-sky: rgba(56, 189, 248, 0.08);
+  --tint-blush: rgba(244, 114, 182, 0.08);
+  --tint-lime: rgba(217, 244, 91, 0.09);
+
+  --dot: rgba(245, 245, 250, 0.10);
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.65 var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+body.sheet-open { overflow: hidden; }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4 {
+  font-family: var(--f-sans);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 em, h2 em, h3 em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--violet);
+}
+html[data-theme="dark"] h1 em,
+html[data-theme="dark"] h2 em,
+html[data-theme="dark"] h3 em {
+  color: var(--lime);
+}
+p { margin: 0; }
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* Layout Container */
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Eyebrow Pill */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.72rem/1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--bd-strong);
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-xs);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+html[data-theme="dark"] .eyebrow::before { background: var(--lime); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--bd-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.9375rem/1 var(--f-sans);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--sh-xs);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-sm);
+}
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  background: var(--violet);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px -6px rgba(91, 46, 255, 0.45);
+}
+.btn-primary:hover {
+  background: var(--violet-dk);
+  box-shadow: 0 12px 26px -6px rgba(91, 46, 255, 0.55);
+}
+.btn-lime {
+  background: var(--lime);
+  border-color: transparent;
+  color: var(--dark-indigo);
+  font-weight: 700;
+  box-shadow: 0 8px 22px -6px rgba(217, 244, 91, 0.45);
+}
+.btn-lime:hover { background: var(--lime-dk); }
+.btn-ghost {
+  background: transparent;
+  border-color: var(--bd-strong);
+}
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ==========================================================================
+   1. TOP MARQUEE ANNOUNCEMENT STRIP
+   ========================================================================== */
+.ticker {
+  background: var(--dark-indigo);
+  color: #E8E6F7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  white-space: nowrap;
+  font: 500 0.74rem/1 var(--f-mono);
+  letter-spacing: 0.04em;
+}
+.ticker-track {
+  display: inline-flex;
+  animation: ticker 34s linear infinite;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-set {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 10px 0;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 18px;
+}
+.ticker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex-shrink: 0;
+}
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   2. FLOATING GLASS PILL NAVBAR
+   ========================================================================== */
+.nav-wrap {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  z-index: 30;
+  padding-top: 12px;
+  pointer-events: none;
+}
+.nav-pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 6px 8px 6px 16px;
+  border-radius: var(--r-pill);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-sm);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font: 800 1.22rem/1 var(--f-sans);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.brand-star {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--violet);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -2px rgba(91, 46, 255, 0.45);
+}
+.mark-img {
+  height: 28px;
+  width: auto;
+  max-width: 112px;
+  object-fit: contain;
+}
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links a {
+  text-decoration: none;
+  font: 500 0.88rem/1 var(--f-sans);
+  color: var(--ink-soft);
+  padding: 9px 14px;
+  border-radius: var(--r-pill);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 0.85rem/1 var(--f-sans);
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.cart-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+.cart-badge {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  color: var(--dark-indigo);
+  font: 700 0.72rem/1 var(--f-mono);
+  display: inline-grid;
+  place-items: center;
+}
+.cart-badge[hidden] { display: none; }
+.menu-btn { display: grid; }
+
+/* Mobile Dropdown Menu */
+.mobile-nav {
+  pointer-events: auto;
+  margin-top: 8px;
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-md);
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+}
+.mobile-nav[hidden] { display: none; }
+.mobile-nav a {
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  font: 600 0.94rem/1 var(--f-sans);
+  color: var(--ink);
+}
+.mobile-nav a:hover { background: var(--surface-2); }
+
+@media (min-width: 900px) {
+  .nav-links { display: flex; }
+  .menu-btn, .mobile-nav { display: none !important; }
+}
+@media (max-width: 440px) {
+  .cart-label { display: none; }
+  .cart-btn { padding: 0 12px; }
+}
+
+/* ==========================================================================
+   3. HERO SECTION (Editorial Split + Before/After Interactive Phone)
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding-block: clamp(44px, 7vw, 88px) clamp(64px, 9vw, 112px);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 46, 255, 0.14) 0%, rgba(217, 244, 91, 0.08) 45%, transparent 72%);
+  top: -120px;
+  right: -120px;
+  pointer-events: none;
+  filter: blur(20px);
+}
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 52px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 48px;
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-xs);
+  font: 500 0.76rem/1.2 var(--f-mono);
+  color: var(--ink-soft);
+}
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  flex-shrink: 0;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.38);
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.hero h1 {
+  font-size: clamp(2.65rem, 6.2vw, 4.75rem);
+  line-height: 1.01;
+  letter-spacing: -0.045em;
+  margin-top: 22px;
+}
+.hero h1 em {
+  font-size: 1.12em;
+  font-weight: 400;
+  position: relative;
+  display: inline-block;
+}
+.hero h1 em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 0.16em;
+  background: var(--lime);
+  border-radius: 99px;
+  z-index: -1;
+  opacity: 0.9;
+}
+html[data-theme="dark"] .hero h1 em::after { opacity: 0.25; }
+
+.hero-lead {
+  margin-top: 20px;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  color: var(--ink-soft);
+  max-width: 34em;
+  line-height: 1.65;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 30px;
+}
+.trust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trust-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  font: 500 0.82rem/1.2 var(--f-sans);
+  color: var(--ink-soft);
+}
+.trust-chips svg {
+  width: 14px;
+  height: 14px;
+  color: var(--violet);
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .trust-chips svg { color: var(--lime); }
+
+/* Interactive Phone Showcase (Before vs After) */
+.phone-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+}
+.mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-sm);
+  position: relative;
+  z-index: 3;
+}
+.mode-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 600 0.8rem/1 var(--f-sans);
+  padding: 9px 15px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.mode-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--sh-xs);
+}
+
+.phone-wrap {
+  position: relative;
+  width: min(320px, 100%);
+  padding: 12px 10px 20px;
+}
+.phone-frame {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  border: 6px solid var(--dark-indigo);
+  border-radius: 40px;
+  padding: 12px 12px 16px;
+  box-shadow: var(--sh-lg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, border-color 0.3s ease;
+}
+html[data-theme="dark"] .phone-frame { border-color: #2B2748; }
+.phone-island {
+  width: 84px;
+  height: 20px;
+  background: var(--dark-indigo);
+  border-radius: 99px;
+  margin: 0 auto 12px;
+}
+.phone-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 2px;
+}
+.ph-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--lime));
+  padding: 2px;
+  flex-shrink: 0;
+  transition: filter 0.3s ease;
+}
+.ph-av-in {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font: 800 0.72rem/1 var(--f-sans);
+  color: var(--ink);
+}
+.ph-meta { flex: 1; min-width: 0; }
+.ph-handle {
+  font: 700 0.8rem/1.1 var(--f-sans);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ph-verified {
+  width: 13px;
+  height: 13px;
+  color: var(--violet);
+  transition: opacity 0.25s ease;
+}
+.ph-bio {
+  font: 500 0.66rem/1.2 var(--f-mono);
+  color: var(--ink-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ph-stat {
+  font: 600 0.68rem/1 var(--f-mono);
+  padding: 5px 8px;
+  border-radius: var(--r-pill);
+  background: var(--good-bg);
+  color: var(--good-ink);
+  transition: all 0.3s ease;
+}
+
+.ph-stories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.ph-story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ph-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--violet), #C084FC, var(--lime));
+  transition: all 0.35s ease;
+}
+.ph-ring span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface);
+  font: 700 0.62rem/1 var(--f-mono);
+  color: var(--dark-indigo);
+}
+.ph-story small {
+  font: 500 0.58rem/1 var(--f-sans);
+  color: var(--ink-muted);
+}
+
+.ph-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ph-tile {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(18, 16, 36, 0.06);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ph-tile-tag {
+  font: 600 0.54rem/1 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 5px;
+  border-radius: 5px;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--dark-indigo);
+}
+.ph-tile-title {
+  font: 700 0.62rem/1.15 var(--f-sans);
+  color: var(--dark-indigo);
+}
+.ph-tile.dark-tile .ph-tile-title { color: #FFFFFF; }
+.ph-tile.dark-tile .ph-tile-tag {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+/* Floating Glass Notification Pills */
+.float-pill {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--r-pill);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--bd-strong);
+  box-shadow: var(--sh-md);
+  font: 600 0.74rem/1 var(--f-sans);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.float-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.fp-1 { top: 24px; left: -24px; }
+.fp-2 { bottom: 96px; right: -22px; }
+.fp-3 { bottom: 6px; left: -12px; }
+
+@media (max-width: 520px) {
+  .fp-1 { left: -6px; top: 18px; }
+  .fp-2 { right: -6px; bottom: 88px; }
+  .fp-3 { left: 4px; bottom: 4px; }
+}
+
+/* BEFORE STATE STYLING */
+.phone-stage[data-mode="before"] .ph-av { filter: grayscale(1) opacity(0.6); }
+.phone-stage[data-mode="before"] .ph-verified { opacity: 0; }
+.phone-stage[data-mode="before"] .ph-stat {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.phone-stage[data-mode="before"] .ph-ring { background: var(--bd-strong); }
+.phone-stage[data-mode="before"] .ph-ring span {
+  background: var(--surface-2) !important;
+  color: var(--ink-muted);
+}
+.phone-stage[data-mode="before"] .ph-tile {
+  background: var(--surface-2) !important;
+  filter: grayscale(0.85);
+  border-style: dashed;
+  border-color: var(--bd-strong);
+}
+.phone-stage[data-mode="before"] .ph-tile-tag {
+  background: rgba(124, 122, 148, 0.16);
+  color: var(--ink-muted);
+}
+.phone-stage[data-mode="before"] .ph-tile-title {
+  color: var(--ink-muted) !important;
+  font-weight: 500;
+}
+.phone-stage[data-mode="before"] .float-pill {
+  border-color: var(--bd);
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   COMMON SECTION LAYOUT
+   ========================================================================== */
+.sec {
+  padding-block: clamp(64px, 8.5vw, 108px);
+  position: relative;
+}
+.sec-divider { border-top: 1px solid var(--bd); }
+.sec-head {
+  max-width: 44rem;
+  margin-bottom: clamp(32px, 5vw, 52px);
+}
+.sec-head h2 {
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin-top: 14px;
+}
+.sec-head p {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 38em;
+}
+
+/* ==========================================================================
+   4. KENAPA WONDERALL — SOFT TACTILE BENTO GRID
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.bento-card {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-xl);
+  padding: clamp(24px, 3vw, 34px);
+  box-shadow: var(--sh-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-md);
+  border-color: var(--bd-strong);
+}
+@media (min-width: 860px) {
+  .bento-card.w7 { grid-column: span 7; }
+  .bento-card.w5 { grid-column: span 5; }
+}
+.bento-card.tint-lilac { background: linear-gradient(150deg, var(--surface) 40%, var(--tint-lilac) 100%); }
+.bento-card.tint-lime { background: linear-gradient(150deg, var(--surface) 40%, var(--tint-lime) 100%); }
+.bento-card.tint-sky { background: linear-gradient(150deg, var(--surface) 40%, var(--tint-sky) 100%); }
+.bento-card.tint-blush { background: linear-gradient(150deg, var(--surface) 40%, var(--tint-blush) 100%); }
+
+.bento-num {
+  font: 600 0.72rem/1 var(--f-mono);
+  color: var(--ink-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  align-self: flex-start;
+}
+.bento-card h3 {
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  margin-top: 12px;
+  letter-spacing: -0.03em;
+}
+.bento-card p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  max-width: 34em;
+}
+
+/* Bento 01: Chat Preview */
+.chat-ui {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 350px;
+}
+.chat-msg {
+  font: 500 0.84rem/1.4 var(--f-sans);
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--bd);
+  width: fit-content;
+  max-width: 100%;
+}
+.chat-msg.client {
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.pic {
+  align-self: flex-end;
+  background: var(--violet);
+  color: #FFFFFF;
+  border-color: transparent;
+  border-bottom-right-radius: 4px;
+}
+
+/* Bento 02: Mini Calendar / Schedule */
+.mini-sched { display: grid; gap: 8px; }
+.ms-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  font: 500 0.82rem/1.2 var(--f-sans);
+}
+.ms-day {
+  font: 600 0.72rem/1 var(--f-mono);
+  color: var(--ink-muted);
+  margin-right: 6px;
+}
+.ms-pill {
+  font: 600 0.68rem/1 var(--f-mono);
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+.ms-pill.live { background: var(--good-bg); color: var(--good-ink); }
+.ms-pill.ready { background: var(--violet-soft); color: var(--violet); }
+
+/* Bento 03: Interactive Approve / Revisi Demo */
+.approve-demo {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.ad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ad-title { font: 600 0.82rem/1.2 var(--f-sans); }
+.ad-status {
+  font: 600 0.68rem/1 var(--f-mono);
+  padding: 5px 9px;
+  border-radius: var(--r-pill);
+  background: var(--good-bg);
+  color: var(--good-ink);
+  transition: all 0.2s ease;
+}
+.ad-status.rev {
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+.ad-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ad-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bd);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font: 600 0.78rem/1 var(--f-sans);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.ad-btn[aria-pressed="true"].ok {
+  background: var(--lime);
+  border-color: transparent;
+  color: var(--dark-indigo);
+}
+.ad-btn[aria-pressed="true"].edit {
+  background: var(--violet);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+/* Bento 04: Animated Bar Chart */
+.chart-box {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 0.78rem/1 var(--f-mono);
+  color: var(--ink-muted);
+}
+.chart-badge {
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  color: var(--dark-indigo);
+  font-weight: 700;
+}
+.chart-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 10px;
+  height: 92px;
+}
+.cbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.cbar-fill {
+  width: 100%;
+  border-radius: 8px 8px 4px 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  transform-origin: bottom;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+}
+.cbar:last-child .cbar-fill {
+  background: var(--violet);
+  border-color: transparent;
+  box-shadow: 0 6px 18px -4px rgba(91, 46, 255, 0.45);
+}
+.cbar:hover .cbar-fill { transform: scaleY(1.06); }
+.cbar span {
+  font: 500 0.66rem/1 var(--f-mono);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   5. TENTANG KAMI — EDITORIAL 2-COLUMN
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  gap: 44px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: 72px;
+  }
+}
+.portrait-wrap {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  margin-inline: auto;
+}
+.portrait-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(217, 244, 91, 0.45), transparent 52%),
+    radial-gradient(circle at 85% 80%, rgba(91, 46, 255, 0.60), transparent 58%),
+    linear-gradient(145deg, var(--dark-indigo) 0%, #241A54 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--sh-lg);
+  position: relative;
+}
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.monogram-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+}
+.monogram-w {
+  font: 800 clamp(7.5rem, 16vw, 10.5rem)/0.9 var(--f-sans);
+  letter-spacing: -0.06em;
+  background: linear-gradient(180deg, #FFFFFF 20%, var(--lime) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.monogram-sub {
+  font: 500 0.72rem/1 var(--f-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.portrait-badge {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-sm);
+  font: 600 0.78rem/1 var(--f-sans);
+  color: var(--ink);
+}
+.portrait-badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 1px solid rgba(18, 16, 36, 0.25);
+}
+.about-copy h2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  margin-top: 14px;
+}
+.story-body {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 1.04rem;
+  color: var(--ink-soft);
+}
+.founder-sign {
+  margin-top: 20px;
+  font: italic 400 1.65rem/1.2 var(--f-serif);
+  color: var(--ink);
+}
+.value-pills {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.value-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-xs);
+  font: 600 0.88rem/1.2 var(--f-sans);
+}
+.value-pills li::before {
+  content: "✦";
+  color: var(--violet);
+  font-size: 0.78rem;
+}
+html[data-theme="dark"] .value-pills li::before { color: var(--lime); }
+
+/* ==========================================================================
+   6. LAYANAN — 3-COLUMN CLEAN GRID + HIGHLIGHT PULSE FROM FOOTER
+   ========================================================================== */
+.svc-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.svc-card {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-lg);
+  padding: 26px;
+  box-shadow: var(--sh-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 112px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.svc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-md);
+  border-color: var(--bd-strong);
+}
+
+/* Efek Sorotan (Highlight Pulse) saat diklik dari link Layanan di Footer */
+.svc-card.svc-highlight {
+  border-color: var(--violet);
+  animation: svcPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .svc-card.svc-highlight {
+  border-color: var(--lime);
+  animation: svcPulseDark 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes svcPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(91, 46, 255, 0.55), var(--sh-md);
+  }
+  30% {
+    transform: translateY(-4px) scale(1.018);
+    box-shadow: 0 0 0 10px rgba(91, 46, 255, 0.20), 0 0 0 3px var(--lime), var(--sh-lg);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.006);
+    box-shadow: 0 0 0 14px rgba(91, 46, 255, 0), 0 0 0 2px var(--violet), var(--sh-md);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: var(--sh-xs);
+  }
+}
+@keyframes svcPulseDark {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 244, 91, 0.55), var(--sh-md);
+  }
+  30% {
+    transform: translateY(-4px) scale(1.018);
+    box-shadow: 0 0 0 10px rgba(217, 244, 91, 0.20), 0 0 0 2px var(--lime), var(--sh-lg);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.006);
+    box-shadow: 0 0 0 14px rgba(217, 244, 91, 0), 0 0 0 2px var(--lime), var(--sh-md);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: var(--sh-xs);
+  }
+}
+
+.svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.svc-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  color: var(--violet);
+}
+html[data-theme="dark"] .svc-icon { color: var(--lime); }
+.svc-num {
+  font: 600 0.74rem/1 var(--f-mono);
+  color: var(--ink-muted);
+}
+.svc-card h3 {
+  font-size: 1.28rem;
+  letter-spacing: -0.025em;
+  margin-top: 4px;
+}
+.svc-card p {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  flex: 1;
+}
+.svc-tag {
+  align-self: flex-start;
+  margin-top: 6px;
+  font: 600 0.7rem/1 var(--f-mono);
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+}
+
+/* ==========================================================================
+   7. DI BALIK LAYAR — DARK STUDIO WEEKLY RHYTHM
+   ========================================================================== */
+.week-panel {
+  background: var(--dark-indigo);
+  color: #F5F5FA;
+  border-radius: var(--r-xl);
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--sh-lg);
+  position: relative;
+  overflow: hidden;
+}
+.week-panel::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 46, 255, 0.30), transparent 70%);
+  top: -160px;
+  right: -120px;
+  pointer-events: none;
+}
+.week-panel .eyebrow {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #D2D0E8;
+}
+.week-panel .eyebrow::before { background: var(--lime); }
+.week-panel h2 { color: #FFFFFF; }
+.week-panel h2 em { color: var(--lime); }
+.week-panel .sec-head p { color: #A6A4C2; }
+
+.week-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  position: relative;
+  z-index: 1;
+}
+.week-item {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--r-md);
+  padding: 16px;
+  cursor: pointer;
+  color: #F5F5FA;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.week-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+.week-item[aria-pressed="true"] {
+  background: rgba(217, 244, 91, 0.12);
+  border-color: var(--lime);
+}
+.week-day {
+  display: inline-block;
+  align-self: flex-start;
+  font: 600 0.72rem/1 var(--f-mono);
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.10);
+  color: #E2E0F2;
+}
+.week-item[aria-pressed="true"] .week-day {
+  background: var(--lime);
+  color: var(--dark-indigo);
+}
+.week-item b {
+  font: 700 0.94rem/1.3 var(--f-sans);
+  color: #FFFFFF;
+}
+.week-item span.desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #A6A4C2;
+}
+.week-focus {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  position: relative;
+  z-index: 1;
+}
+.week-focus-tag {
+  font: 600 0.72rem/1 var(--f-mono);
+  color: var(--lime);
+  text-transform: uppercase;
+}
+.week-focus-txt {
+  font: 500 0.94rem/1.5 var(--f-sans);
+  color: #ECEAF8;
+  flex: 1;
+  min-width: 220px;
+}
+
+/* ==========================================================================
+   8. PILIH VIBE KONTENMU — INTERACTIVE PACKAGES & 30-DAY CALENDAR
+   ========================================================================== */
+.plans-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.plans-note {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.seg {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-pill);
+  padding: 4px;
+  box-shadow: var(--sh-xs);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 600 0.84rem/1 var(--f-sans);
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+.seg button small {
+  font: 600 0.66rem/1 var(--f-mono);
+  background: var(--lime);
+  color: var(--dark-indigo);
+  padding: 4px 7px;
+  border-radius: var(--r-pill);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* 3-Stage Selector */
+.stage-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) { .stage-grid { grid-template-columns: 1fr; } }
+.stage-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: var(--sh-xs);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stage-btn:hover {
+  border-color: var(--bd-strong);
+  transform: translateY(-2px);
+}
+.stage-btn[aria-pressed="true"] {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 1px var(--violet), var(--sh-md);
+}
+html[data-theme="dark"] .stage-btn[aria-pressed="true"] {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 1px var(--lime), var(--sh-md);
+}
+.stage-no {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  font: 600 0.86rem/1 var(--f-mono);
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.stage-btn[aria-pressed="true"] .stage-no {
+  background: var(--violet);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .stage-btn[aria-pressed="true"] .stage-no {
+  background: var(--lime);
+  color: var(--dark-indigo);
+}
+.stage-btn small {
+  display: block;
+  font: 600 0.7rem/1 var(--f-mono);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.stage-btn b {
+  display: block;
+  font: 700 1.08rem/1.2 var(--f-sans);
+  margin-top: 4px;
+}
+
+/* Split Package + 30-Day Calendar Card */
+.ritme-box {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-xl);
+  padding: clamp(18px, 2.6vw, 28px);
+  box-shadow: var(--sh-md);
+  display: grid;
+  gap: 24px;
+  transition: border-color 0.2s ease;
+}
+.ritme-box.in-cart {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 1px var(--violet), var(--sh-md);
+}
+@media (min-width: 920px) {
+  .ritme-box {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    align-items: start;
+  }
+}
+
+.r-info {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-lg);
+  padding: clamp(22px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+}
+.r-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.r-name {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.045em;
+}
+.r-pill {
+  font: 600 0.68rem/1 var(--f-mono);
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  color: var(--dark-indigo);
+}
+.r-goal {
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  margin-top: 8px;
+}
+.r-price {
+  margin-top: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.r-price b {
+  font: 700 clamp(1.9rem, 3.6vw, 2.4rem)/1 var(--f-mono);
+  letter-spacing: -0.04em;
+}
+.r-price span {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+.r-bill {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  min-height: 2.5em;
+}
+.r-list {
+  list-style: none;
+  margin: 18px 0 24px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--bd);
+  display: grid;
+  gap: 11px;
+}
+.r-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.r-ck {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+  color: var(--violet);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+html[data-theme="dark"] .r-ck {
+  background: rgba(217, 244, 91, 0.16);
+  color: var(--lime);
+}
+
+/* Interactive 30-Day Calendar */
+.r-cal { padding: 6px 2px; }
+.r-cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.r-cal h4 {
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+.r-cal-sub {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.cal-hint {
+  font: 500 0.7rem/1 var(--f-mono);
+  color: var(--ink-muted);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.cal-dow {
+  font: 600 0.66rem/1 var(--f-mono);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+  padding-bottom: 6px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--ink-muted);
+  padding: 6px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  font: 600 0.68rem/1 var(--f-mono);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cal-day:hover {
+  transform: translateY(-2px);
+  border-color: var(--bd-strong);
+}
+.cal-day.has-feed {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--bd-strong);
+}
+.cal-day.has-video {
+  background: var(--tint-lilac);
+  border-color: rgba(91, 46, 255, 0.25);
+  color: var(--ink);
+}
+.cal-day.active {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 2px var(--violet-soft);
+  transform: translateY(-2px);
+}
+html[data-theme="dark"] .cal-day.active {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px rgba(217, 244, 91, 0.22);
+}
+.cal-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dot-f {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+.dot-v {
+  width: 0;
+  height: 0;
+  border-left: 7px solid #10B981;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+html[data-theme="dark"] .dot-v { border-left-color: var(--lime); }
+
+.day-preview {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 62px;
+}
+.dp-badge {
+  font: 600 0.7rem/1 var(--f-mono);
+  padding: 5px 9px;
+  border-radius: var(--r-pill);
+  background: var(--violet);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.dp-badge.rest {
+  background: var(--surface);
+  color: var(--ink-muted);
+  border: 1px solid var(--bd);
+}
+.dp-text {
+  font: 600 0.88rem/1.4 var(--f-sans);
+  color: var(--ink);
+  flex: 1;
+  min-width: 180px;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.cal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-sw {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--bg);
+  border: 1px solid var(--bd-strong);
+}
+
+@media (max-width: 420px) {
+  .cal-grid { gap: 4px; }
+  .cal-day { padding: 4px; border-radius: 8px; font-size: 0.6rem; }
+  .dot-f { width: 5px; height: 5px; }
+  .dot-v { border-left-width: 5px; border-top-width: 3px; border-bottom-width: 3px; }
+}
+
+/* Add-ons Section */
+.addons-head { margin: 48px 0 18px; }
+.addons-head h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  letter-spacing: -0.03em;
+}
+.addons-head p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+.addons-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.addon-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  cursor: pointer;
+  box-shadow: var(--sh-xs);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+.addon-card:hover {
+  border-color: var(--bd-strong);
+  transform: translateY(-1px);
+}
+.addon-card.on {
+  border-color: var(--violet);
+  background: var(--tint-lilac);
+}
+html[data-theme="dark"] .addon-card.on {
+  border-color: var(--lime);
+  background: var(--tint-lime);
+}
+.addon-card input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--violet);
+  margin: 0;
+  cursor: pointer;
+}
+.addon-main b {
+  display: block;
+  font: 600 0.94rem/1.3 var(--f-sans);
+}
+.addon-main small {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.addon-price {
+  text-align: right;
+  font: 600 0.86rem/1.2 var(--f-mono);
+  white-space: nowrap;
+}
+.addon-price small {
+  display: block;
+  font: 500 0.72rem/1.3 var(--f-sans);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   9. CARA KERJA — 5 CLEAN STEPS
+   ========================================================================== */
+.steps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+}
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--sh-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.step-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--bd-strong);
+}
+.step-num {
+  font: 600 0.76rem/1 var(--f-mono);
+  color: var(--violet);
+  background: var(--violet-soft);
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  align-self: flex-start;
+}
+html[data-theme="dark"] .step-num {
+  color: var(--lime);
+  background: rgba(217, 244, 91, 0.14);
+}
+.step-card h3 { font-size: 1.15rem; margin-top: 4px; }
+.step-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* ==========================================================================
+   10. JANJI KECIL KAMI — 4 TRUST CARDS
+   ========================================================================== */
+.trust-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+.trust-card {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--sh-xs);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.trust-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  color: var(--violet);
+}
+html[data-theme="dark"] .trust-ic { color: var(--lime); }
+.trust-card b { font: 700 1.06rem/1.25 var(--f-sans); }
+.trust-card span { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* ==========================================================================
+   11. CTA BANNER — EDITORIAL GRADIENT CARD
+   ========================================================================== */
+.cta-banner {
+  background: linear-gradient(135deg, var(--dark-indigo) 0%, #281970 55%, var(--violet) 100%);
+  color: #FFFFFF;
+  border-radius: var(--r-xl);
+  padding: clamp(36px, 6vw, 68px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sh-lg);
+}
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 244, 91, 0.25), transparent 68%);
+  right: -80px;
+  bottom: -140px;
+  pointer-events: none;
+}
+.cta-banner-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+}
+.cta-banner h2 {
+  font-size: clamp(1.95rem, 4.4vw, 3.2rem);
+  line-height: 1.04;
+  color: #FFFFFF;
+}
+.cta-banner h2 em { color: var(--lime); }
+.cta-banner p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.80);
+  font: 500 0.95rem/1.5 var(--f-mono);
+}
+.cta-banner .btn-lime {
+  position: relative;
+  z-index: 1;
+  min-height: 54px;
+  padding: 0 28px;
+}
+
+/* ==========================================================================
+   12. FAQ ACCORDION
+   ========================================================================== */
+.faq-list {
+  max-width: 48rem;
+  display: grid;
+  gap: 10px;
+}
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-xs);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.faq-list details[open] {
+  border-color: var(--bd-strong);
+  box-shadow: var(--sh-sm);
+}
+.faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 19px 56px 19px 22px;
+  font: 700 1.04rem/1.35 var(--f-sans);
+  position: relative;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  font: 500 1.1rem/1 var(--f-mono);
+  color: var(--ink);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.faq-list details[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--violet);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.faq-list details p {
+  padding: 0 22px 20px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   13. DARK INDIGO EDITORIAL FOOTER + DIRECT CONNECT STRIP
+   ========================================================================== */
+.foot {
+  background: var(--dark-indigo);
+  color: #E8E6F7;
+  padding-top: clamp(56px, 7vw, 84px);
+  padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.foot::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 46, 255, 0.24), transparent 68%);
+  top: -240px;
+  left: -140px;
+  pointer-events: none;
+}
+.foot::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 244, 91, 0.10), transparent 68%);
+  bottom: -180px;
+  right: -100px;
+  pointer-events: none;
+}
+.foot > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer Top Grid (Brand + 3 Columns) */
+.foot-top {
+  display: grid;
+  gap: 40px 48px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+@media (min-width: 880px) {
+  .foot-top {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.75fr);
+    align-items: start;
+  }
+}
+.foot-brand .brand {
+  color: #FFFFFF;
+  font-size: 1.38rem;
+}
+.foot-desc {
+  margin-top: 14px;
+  max-width: 34ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #A9A6C6;
+}
+.foot-cols {
+  display: grid;
+  gap: 28px 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 580px) {
+  .foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.foot-col h3 {
+  font: 700 0.78rem/1 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  margin-bottom: 16px;
+}
+.foot-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+.foot-links a,
+.foot-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  text-decoration: none;
+  color: #D2CFE8;
+  font: 500 0.92rem/1.35 var(--f-sans);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+.foot-links a:hover,
+.foot-links button:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+.foot-links a:focus-visible,
+.foot-links button:focus-visible {
+  outline: 2px solid var(--lime);
+  border-radius: 4px;
+}
+
+/* DIRECT CONNECT STRIP ("Terhubung Langsung") */
+.dc-strip {
+  padding-block: 36px 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.dc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 20px;
+}
+.dc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 0.86rem/1.4 var(--f-sans);
+  color: #F4F3FC;
+}
+.dc-status-tag {
+  font: 600 0.7rem/1 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #A9A6C6;
+}
+.dc-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1020px) {
+  .dc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 440px) {
+  .dc-grid { gap: 10px; }
+}
+
+.dc-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  text-decoration: none;
+  color: #FFFFFF;
+  min-width: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.dc-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(217, 244, 91, 0.45);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.48);
+}
+.dc-card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.dc-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgba(91, 46, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--lime);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.dc-card:hover .dc-ico {
+  background: var(--lime);
+  color: var(--dark-indigo);
+  border-color: transparent;
+}
+.dc-ico.wa { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+.dc-card:hover .dc-ico.wa { background: #10B981; color: #FFFFFF; }
+
+.dc-info {
+  flex: 1;
+  min-width: 0;
+}
+.dc-title {
+  display: block;
+  font: 700 0.94rem/1.2 var(--f-sans);
+  color: #FFFFFF;
+}
+.dc-sub {
+  display: block;
+  margin-top: 3px;
+  font: 500 0.76rem/1.3 var(--f-mono);
+  color: #A9A6C6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-arrow {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  color: #D2CFE8;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+.dc-card:hover .dc-arrow {
+  transform: translate(2px, -2px);
+  background: var(--violet);
+  color: #FFFFFF;
+}
+
+/* Email Card (Main mailto link + Separate Copy Button) */
+.dc-card-email {
+  padding: 6px;
+  gap: 6px;
+}
+.dc-email-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px 10px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.dc-email-link:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.dc-copy-btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 11px;
+  margin-right: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F3FC;
+  font: 600 0.72rem/1 var(--f-mono);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.dc-copy-btn:hover {
+  background: var(--lime);
+  border-color: transparent;
+  color: var(--dark-indigo);
+}
+.dc-copy-btn:active { transform: scale(0.96); }
+.dc-copy-btn.copied {
+  background: #10B981;
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+@media (max-width: 540px) {
+  .dc-card { padding: 13px 12px; gap: 10px; }
+  .dc-ico { width: 36px; height: 36px; border-radius: 10px; }
+  .dc-ico svg { width: 17px; height: 17px; }
+  .dc-title { font-size: 0.86rem; }
+  .dc-sub { font-size: 0.68rem; }
+  .dc-arrow { width: 22px; height: 22px; font-size: 0.78rem; }
+  .dc-card-email {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    gap: 8px;
+  }
+  .dc-email-link { padding: 4px; gap: 10px; }
+  .dc-copy-btn {
+    width: 100%;
+    margin-right: 0;
+    justify-content: center;
+    min-height: 34px;
+  }
+}
+
+/* Footer Bottom Bar */
+.foot-bottom {
+  padding-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  font-size: 0.86rem;
+  color: #9A97B8;
+}
+.foot-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.foot-quick-btn {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  color: #E8E6F7;
+  font: 600 0.84rem/1 var(--f-sans);
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(217, 244, 91, 0.55);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.foot-quick-btn:hover {
+  color: var(--lime);
+  border-bottom-color: var(--lime);
+}
+.top-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font: 600 0.8rem/1 var(--f-sans);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.top-pill-btn:hover {
+  background: var(--lime);
+  border-color: transparent;
+  color: var(--dark-indigo);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SLIDE-OVER E-COMMERCE DRAWER (Keranjang -> Data kamu -> Selesai)
+   ========================================================================== */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(11, 10, 20, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(510px, 100%);
+  background: var(--bg);
+  border-left: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.sheet:focus { outline: none; }
+.sheet-open .scrim { opacity: 1; visibility: visible; }
+.sheet-open .sheet { transform: none; visibility: visible; }
+
+.sheet-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--bd);
+  background: var(--surface);
+  display: grid;
+  gap: 14px;
+}
+.sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sheet-top h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: 600 0.68rem/1 var(--f-mono);
+}
+.stepper li {
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--ink-muted);
+}
+.stepper li.on {
+  background: var(--violet);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.stepper li.done {
+  background: var(--good-bg);
+  border-color: transparent;
+  color: var(--good-ink);
+}
+
+.view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.view[hidden] { display: none; }
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.sheet-foot {
+  border-top: 1px solid var(--bd);
+  padding: 16px 22px;
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+.sheet h3.sub-label {
+  font: 600 0.72rem/1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+/* Cart Lines */
+.cart-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.cart-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  padding: 14px 12px 14px 16px;
+}
+.cart-line b { font: 600 0.94rem/1.3 var(--f-sans); }
+.cart-line small { display: block; color: var(--ink-muted); font-size: 0.8rem; margin-top: 2px; }
+.cart-amt { font: 600 0.86rem/1 var(--f-mono); white-space: nowrap; }
+.rm-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.rm-btn:hover { background: var(--bad-bg); color: var(--bad); }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 12px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  color: var(--ink-soft);
+}
+.empty-ico {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  color: var(--violet);
+  box-shadow: var(--sh-sm);
+}
+.empty-state h3 { font-size: 1.35rem; color: var(--ink); }
+
+.totals { display: grid; gap: 6px; }
+.trow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.trow span:last-child { font-family: var(--f-mono); }
+.trow.disc { color: var(--good-ink); font-weight: 600; }
+.trow.big {
+  color: var(--ink);
+  font: 700 1.25rem/1.2 var(--f-sans);
+  padding-top: 4px;
+}
+.trow.big span:last-child { font-family: var(--f-mono); }
+.note-s { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; }
+
+/* Checkout Form */
+.mini-bar {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+.mini-bar b { font: 700 0.92rem/1 var(--f-mono); white-space: nowrap; }
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--violet);
+  font: 600 0.86rem/1 var(--f-sans);
+  cursor: pointer;
+  justify-self: start;
+}
+html[data-theme="dark"] .link-btn { color: var(--lime); }
+.link-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.form-grid { display: grid; gap: 14px; }
+.row2 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+.field { display: grid; gap: 6px; }
+.field label, .form-legend {
+  font: 600 0.82rem/1.2 var(--f-sans);
+  color: var(--ink);
+}
+.opt { font-weight: 400; color: var(--ink-muted); }
+.in {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bd-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 0.94rem/1.4 var(--f-sans);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+textarea.in { min-height: 88px; resize: vertical; }
+.in:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px var(--violet-soft);
+}
+.in[aria-invalid="true"] {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 3px var(--bad-bg);
+}
+.err {
+  color: var(--bad);
+  font-size: 0.8rem;
+  font-weight: 500;
+  min-height: 0;
+}
+.pays {
+  display: grid;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.pay-opt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: var(--r-sm);
+  padding: 13px 15px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.pay-opt:has(input:checked) {
+  border-color: var(--violet);
+  background: var(--tint-lilac);
+}
+html[data-theme="dark"] .pay-opt:has(input:checked) {
+  border-color: var(--lime);
+  background: var(--tint-lime);
+}
+.pay-opt input {
+  margin: 3px 0 0;
+  accent-color: var(--violet);
+  width: 16px;
+  height: 16px;
+}
+.pay-opt b { font: 600 0.9rem/1.2 var(--f-sans); display: block; }
+.pay-opt small { display: block; color: var(--ink-soft); font-size: 0.8rem; margin-top: 2px; }
+
+/* Done Screen */
+.done-top {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  position: relative;
+}
+.ok-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--lime);
+  color: var(--dark-indigo);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px -6px rgba(217, 244, 91, 0.55);
+}
+.done-top h3 { font-size: 1.65rem; }
+.order-code {
+  font: 600 0.9rem/1 var(--f-mono);
+  letter-spacing: 0.06em;
+  background: var(--surface);
+  border: 1px solid var(--bd-strong);
+  color: var(--ink);
+  padding: 9px 13px;
+  border-radius: 10px;
+}
+.summary-box {
+  white-space: pre-wrap;
+  background: var(--surface);
+  border: 1px dashed var(--bd-strong);
+  border-radius: var(--r-md);
+  padding: 16px;
+  font: 400 0.84rem/1.65 var(--f-mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Confetti Burst */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiFall 1.35s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  z-index: 80;
+  background: var(--dark-indigo);
+  color: #FFFFFF;
+  border: 1px solid rgba(217, 244, 91, 0.35);
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  font: 600 0.84rem/1.3 var(--f-sans);
+  box-shadow: var(--sh-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP MARQUEE ANNOUNCEMENT STRIP -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-set">
+      <span class="ticker-item"><i class="ticker-dot"></i>Feed estetik &amp; konsisten</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Reels &amp; TikTok anti-skip</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Approval 100% di kamu</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Laporan bulanan anti-jargon</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Jadwal konten transparan</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Iklan Meta terukur</span>
+    </div>
+    <div class="ticker-set">
+      <span class="ticker-item"><i class="ticker-dot"></i>Feed estetik &amp; konsisten</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Reels &amp; TikTok anti-skip</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Approval 100% di kamu</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Laporan bulanan anti-jargon</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Jadwal konten transparan</span>
+      <span class="ticker-item"><i class="ticker-dot"></i>Iklan Meta terukur</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2. FLOATING GLASS PILL NAVBAR -->
+<header class="nav-wrap">
+  <div class="wrap">
+    <div class="nav-pill">
+      <a class="brand" href="#top" aria-label="Wonderall, kembali ke atas">
+        <span class="brand-star" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C13.3 8.1 15.9 10.7 22 12C15.9 13.3 13.3 15.9 12 22C10.7 15.9 8.1 13.3 2 12C8.1 10.7 10.7 8.1 12 2Z" fill="#D9F45B"/>
+          </svg>
+        </span>
+        <span>wonderall</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#paket">Paket</a>
+        <a href="#proses">Cara kerja</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="Ganti ke mode gelap" title="Ganti Tema Studio Night">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="cart-btn" type="button" data-open="cart" aria-label="Buka keranjang">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>
+          </svg>
+          <span class="cart-label">Keranjang</span>
+          <b class="cart-badge" id="cartCount" hidden>0</b>
+        </button>
+
+        <button class="icon-btn menu-btn" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu navigasi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Navigasi mobile">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#paket">Paket</a>
+      <a href="#proses">Cara kerja</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 3. HERO SECTION -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open Slot &bull; Batch Bulan Ini (Tersisa 3 Brand)</span>
+        </div>
+        <h1>Akun bisnismu bukan cuma ada, tapi <em>dilirik</em></h1>
+        <p class="hero-lead">Wonderall bantu urus strategi konten, desain feed, video pendek, sampai iklan terarah. Kamu fokus kembangin produk, biar kami yang jaga ritme sosial mediamu.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#paket">Pilih vibe kontenmu</a>
+          <a class="btn btn-ghost" href="#tentang">Kenalan dulu</a>
+        </div>
+        <ul class="trust-chips">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Instagram &bull; TikTok &bull; Facebook
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Approval 100% di kamu
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Report bulanan anti-jargon
+          </li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE BEFORE / AFTER HERO PHONE -->
+      <div class="phone-stage" id="phoneStage" data-mode="after">
+        <div class="mode-switch" role="group" aria-label="Bandingkan tampilan feed sebelum dan bareng Wonderall">
+          <button type="button" data-phone-mode="before" aria-pressed="false">Sebelum Wonderall</button>
+          <button type="button" data-phone-mode="after" aria-pressed="true">Bareng Wonderall</button>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="float-pill fp-1" id="fp1">
+            <span class="dot" style="background:#10B981"></span>
+            <span>+340% Reach bulan ini</span>
+          </div>
+          <div class="float-pill fp-2" id="fp2">
+            <span class="dot" style="background:#5B2EFF"></span>
+            <span>Draft disetujui &check;</span>
+          </div>
+          <div class="float-pill fp-3" id="fp3">
+            <span class="dot" style="background:#D9F45B;border:1px solid rgba(18,16,36,0.2)"></span>
+            <span>Jadwal aman 30 hari</span>
+          </div>
+
+          <div class="phone-frame" aria-label="Simulasi feed Instagram">
+            <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-head">
+              <div class="ph-av"><div class="ph-av-in">NB</div></div>
+              <div class="ph-meta">
+                <div class="ph-handle">
+                  <span>@namabrand.id</span>
+                  <svg class="ph-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="ph-bio" id="phBio">Rapi &bull; Konsisten &bull; High-Convert</div>
+              </div>
+              <span class="ph-stat" id="phStat">ER 6.8%</span>
+            </div>
+
+            <div class="ph-stories">
+              <div class="ph-story"><div class="ph-ring"><span style="background:#D9F45B">NEW</span></div><small>Produk</small></div>
+              <div class="ph-story"><div class="ph-ring"><span style="background:#E8E0FF">BTS</span></div><small>Studio</small></div>
+              <div class="ph-story"><div class="ph-ring"><span style="background:#DFF4FF">FAQ</span></div><small>Info</small></div>
+              <div class="ph-story"><div class="ph-ring"><span style="background:#FFE4F2">REV</span></div><small>Review</small></div>
+            </div>
+
+            <div class="ph-grid" id="phGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KENAPA WONDERALL — SOFT TACTILE BENTO GRID -->
+  <section class="sec sec-divider" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Kenapa Wonderall</span>
+        <h2 id="why-h">Bikin sosmed terasa <em>anti ribet.</em></h2>
+        <p>Sistem kerja yang rapi dari hari pertama sampai laporan bulanan, tanpa bikin kepalamu penuh urusan teknis.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- 01 -->
+        <article class="bento-card w7 tint-lilac reveal">
+          <div>
+            <span class="bento-num">01 / KOMUNIKASI</span>
+            <h3>Satu PIC, nol ribet</h3>
+            <p>Kamu cukup ngobrol sama satu orang yang beneran paham arah brand-mu. Nggak perlu lempar brief ke desainer, editor, dan admin terpisah.</p>
+          </div>
+          <div class="chat-ui" aria-hidden="true">
+            <div class="chat-msg client">Halo, mau feed bulan ini lebih clean &amp; estetik ya</div>
+            <div class="chat-msg pic">Siap! Moodboard &amp; draft kalender meluncur sore ini &#10024;</div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="bento-card w5 tint-lime reveal">
+          <div>
+            <span class="bento-num">02 / TRANSPARAN</span>
+            <h3>Kalender terbuka</h3>
+            <p>Jadwal tayang sebulan ke depan bisa kamu cek kapan saja. Nggak ada postingan mendadak tanpa izin di akunmu sendiri.</p>
+          </div>
+          <div class="mini-sched" aria-hidden="true">
+            <div class="ms-row"><span><span class="ms-day">SEN</span>Riset Tren &amp; Hook</span><span class="ms-pill live">Done</span></div>
+            <div class="ms-row"><span><span class="ms-day">RAB</span>Carousel Edukasi</span><span class="ms-pill live">Live</span></div>
+            <div class="ms-row"><span><span class="ms-day">JUM</span>Reels Produk Baru</span><span class="ms-pill ready">Review</span></div>
+          </div>
+        </article>
+
+        <!-- 03 INTERACTIVE MINI APPROVAL DEMO -->
+        <article class="bento-card w5 tint-sky reveal">
+          <div>
+            <span class="bento-num">03 / KONTROL PENUH</span>
+            <h3>Kamu yang approve</h3>
+            <p>Nggak ada konten yang naik sebelum kamu klik setuju. Cobain sendiri tombol di bawah:</p>
+          </div>
+          <div class="approve-demo">
+            <div class="ad-top">
+              <span class="ad-title">Draft_Reels_04.mp4</span>
+              <span class="ad-status" id="demoStatus">Siap Tayang &check;</span>
+            </div>
+            <div class="ad-btns" role="group" aria-label="Demo persetujuan konten">
+              <button type="button" class="ad-btn ok" data-demo="ok" aria-pressed="true">Approve &check;</button>
+              <button type="button" class="ad-btn edit" data-demo="rev" aria-pressed="false">Minta Revisi</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="bento-card w7 tint-blush reveal">
+          <div>
+            <span class="bento-num">04 / DATA JELAS</span>
+            <h3>Laporan tanpa jargon</h3>
+            <p>Kami rangkum mana konten yang narik audiens, mana yang perlu di-tweak bulan depan. Singkat, visual, dan langsung bisa dipakai ambil keputusan.</p>
+          </div>
+          <div class="chart-box" aria-hidden="true">
+            <div class="chart-head">
+              <span>MONTHLY ACCOUNT REACH</span>
+              <span class="chart-badge">+340%</span>
+            </div>
+            <div class="chart-bars">
+              <div class="cbar"><div class="cbar-fill" style="height:28%"></div><span>Bln 1</span></div>
+              <div class="cbar"><div class="cbar-fill" style="height:44%"></div><span>Bln 2</span></div>
+              <div class="cbar"><div class="cbar-fill" style="height:56%"></div><span>Bln 3</span></div>
+              <div class="cbar"><div class="cbar-fill" style="height:74%"></div><span>Bln 4</span></div>
+              <div class="cbar"><div class="cbar-fill" style="height:96%"></div><span>Bln 5</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TENTANG KAMI -->
+  <section class="sec sec-divider" id="tentang">
+    <div class="wrap about-grid">
+      <div class="portrait-wrap reveal">
+        <div class="portrait-frame" id="frame">
+          <div class="monogram-art" aria-hidden="true">
+            <span class="monogram-w">W</span>
+            <span class="monogram-sub">EST. WONDERALL</span>
+          </div>
+        </div>
+        <span class="portrait-badge"><i></i>Creative Social Studio</span>
+      </div>
+
+      <div class="about-copy reveal">
+        <span class="eyebrow">Tentang kami</span>
+        <h2>Kenalan dulu, <em>yuk.</em></h2>
+        <div class="story-body" id="story"></div>
+        <p class="founder-sign" id="sign" hidden></p>
+        <ul class="value-pills">
+          <li>Rencana dulu, baru posting</li>
+          <li>100% kontrol di kamu</li>
+          <li>Data, bukan feeling doang</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LAYANAN (Dilengkapi id & data-service untuk Highlight Pulse dari Footer) -->
+  <section class="sec sec-divider" id="layanan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Layanan</span>
+        <h2>Yang kami garap buat <em>akunmu.</em></h2>
+        <p>Semua sudah dirancang rapi dalam paket bulanan, atau bisa kamu pilih sebagai add-on sesuai fase bisnismu.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc-card reveal" id="svc-planning" data-service="planning">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <span class="svc-num">01</span>
+          </div>
+          <h3>Perencanaan konten</h3>
+          <p>Content planning bulanan yang disusun dari target bisnis, karakter audiens, dan momen penting brand-mu.</p>
+          <span class="svc-tag">Semua paket</span>
+        </article>
+
+        <article class="svc-card reveal" id="svc-feed" data-service="feed">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <span class="svc-num">02</span>
+          </div>
+          <h3>Desain feed &amp; carousel</h3>
+          <p>Visual clean yang konsisten sama identitas brand, lengkap dengan copywriting caption tajam dan riset hashtag.</p>
+          <span class="svc-tag">Semua paket</span>
+        </article>
+
+        <article class="svc-card reveal" id="svc-video" data-service="video">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="svc-num">03</span>
+          </div>
+          <h3>Video pendek</h3>
+          <p>Short video Reels dan TikTok dengan hook 3 detik yang bikin orang berhenti scroll, plus editing, teks, dan audio tren.</p>
+          <span class="svc-tag">Tumbuh &amp; Puncak</span>
+        </article>
+
+        <article class="svc-card reveal" id="svc-ads" data-service="ads">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <span class="svc-num">04</span>
+          </div>
+          <h3>Iklan berbayar</h3>
+          <p>Kampanye Meta Ads dengan targeting rapi dan optimasi mingguan biar budget iklanmu nggak kebuang sia-sia.</p>
+          <span class="svc-tag">Puncak atau add-on</span>
+        </article>
+
+        <article class="svc-card reveal" id="svc-community" data-service="community">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="svc-num">05</span>
+          </div>
+          <h3>Nyapa audiens</h3>
+          <p>Komentar dan DM dijawab sigap di jam kerja, jadi calon pembeli merasa dilayani dan nggak keburu pindah ke sebelah.</p>
+          <span class="svc-tag">Tumbuh &amp; Puncak</span>
+        </article>
+
+        <article class="svc-card reveal" id="svc-report" data-service="report">
+          <div class="svc-top">
+            <div class="svc-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <span class="svc-num">06</span>
+          </div>
+          <h3>Laporan bulanan</h3>
+          <p>Ringkasan reach, interaksi, dan pertumbuhan follower yang enak dibaca, plus rekomendasi konten bulan depan.</p>
+          <span class="svc-tag">Semua paket</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DI BALIK LAYAR — DARK STUDIO WEEKLY RHYTHM -->
+  <section class="sec" aria-labelledby="week-h">
+    <div class="wrap">
+      <div class="week-panel reveal">
+        <div class="sec-head">
+          <span class="eyebrow">Di balik layar</span>
+          <h2 id="week-h">Satu minggu bareng <em>Wonderall.</em></h2>
+          <p>Polanya jelas tiap minggu—klik harinya buat intip apa yang kami kerjain di balik layar.</p>
+        </div>
+
+        <div class="week-grid" id="weekGrid" role="group" aria-label="Jadwal produksi mingguan"></div>
+
+        <div class="week-focus" aria-live="polite">
+          <span class="week-focus-tag" id="weekFocusTag">FOKUS SENIN</span>
+          <span class="week-focus-txt" id="weekFocusTxt"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PAKET & RITME (INTERACTIVE PACKAGES + 30-DAY CALENDAR) -->
+  <section class="sec sec-divider" id="paket">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Paket &amp; Ritme</span>
+        <h2>Mau akunmu punya <em>ritme</em> gimana?</h2>
+        <p>Pilih salah satu vibe dan lihat kalender 30 harimu langsung berubah. Ambil durasi 3 bulan otomatis hemat 10%.</p>
+      </div>
+
+      <div class="plans-bar reveal">
+        <div class="seg" role="group" aria-label="Durasi berlangganan">
+          <button type="button" data-months="1" aria-pressed="true">1 bulan</button>
+          <button type="button" data-months="3" aria-pressed="false">3 bulan <small>Hemat 10%</small></button>
+        </div>
+        <p class="plans-note">Transparan dari awal, bayar di muka sesuai durasi yang dipilih.</p>
+      </div>
+
+      <div class="stage-grid reveal" id="path" role="group" aria-label="Pilih vibe konten"></div>
+      <div class="ritme-box reveal" id="ritme" aria-live="polite"></div>
+
+      <div class="addons-head reveal">
+        <h3>Mau nambah sesuatu?</h3>
+        <p>Centang buat masuk keranjang—bisa digabung sama paket atau dipesan terpisah.</p>
+      </div>
+      <div class="addons-grid reveal" id="addonsPage"></div>
+    </div>
+  </section>
+
+  <!-- 9. CARA KERJA -->
+  <section class="sec sec-divider" id="proses">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Cara kerja</span>
+        <h2>Dari kenalan sampai <em>evaluasi</em></h2>
+      </div>
+      <ol class="steps-grid">
+        <li class="step-card reveal"><span class="step-num">01</span><h3>Kenalan</h3><p>Pilih vibe kontenmu, lalu ceritain brand, target audiens, dan akun yang sudah jalan.</p></li>
+        <li class="step-card reveal"><span class="step-num">02</span><h3>Peta ritme</h3><p>Kami susun fokus konten bulan ini dan kalender tayangnya buat kamu review dulu.</p></li>
+        <li class="step-card reveal"><span class="step-num">03</span><h3>Produksi &amp; approve</h3><p>Desain dan video dikirim sebelum tayang. Cuma yang kamu setujui yang dijadwalkan.</p></li>
+        <li class="step-card reveal"><span class="step-num">04</span><h3>Tayang &amp; dicatat</h3><p>Konten naik sesuai jam prime-time, performanya kami pantau dan catat tiap minggu.</p></li>
+        <li class="step-card reveal"><span class="step-num">05</span><h3>Evaluasi bulanan</h3><p>Hasil dibandingkan sama target awal, lalu strategi bulan berikutnya di-upgrade.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10. JANJI KECIL KAMI -->
+  <section class="sec sec-divider" aria-labelledby="assure-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Janji kecil kami</span>
+        <h2 id="assure-h">Jelas dari awal, sebelum kamu <em>bayar</em></h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card reveal">
+          <div class="trust-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <b>Isi paket tertulis</b>
+          <span>Jumlah desain dan video dicantumkan jelas dari awal, tanpa biaya tersembunyi di belakang.</span>
+        </div>
+        <div class="trust-card reveal">
+          <div class="trust-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <b>Dikonfirmasi dulu</b>
+          <span>Pesananmu dicek tim kami dulu buat pastiin kecocokan sebelum instruksi pembayaran dikirim.</span>
+        </div>
+        <div class="trust-card reveal">
+          <div class="trust-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+          <b>Boleh revisi</b>
+          <span>Kalau ada detail yang kurang pas sama selera brand-mu, kami perbaiki sesuai ketentuan paket.</span>
+        </div>
+        <div class="trust-card reveal">
+          <div class="trust-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <b>Akses aman tanpa password</b>
+          <span>Kami kerja lewat akses admin resmi tiap platform. Password akunmu tetap 100% aman di kamu.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CTA BANNER -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta-banner reveal">
+        <div class="cta-banner-copy">
+          <h2>Ritme yang pas itu ada yuk cari <em>bareng</em></h2>
+          <p id="minPrice">Mulai dari Rp 1.500.000 per bulan</p>
+        </div>
+        <a class="btn btn-lime" href="#paket">Pilih vibe kontenmu &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. FAQ -->
+  <section class="sec sec-divider" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Yang sering <em>ditanyain</em></h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Biaya iklan sudah termasuk di harga?</summary>
+          <p>Belum. Harga yang tertera itu biaya jasa Wonderall. Dana iklan kamu bayar langsung ke platform, jadi pengeluarannya tetap kelihatan transparan dan kamu yang pegang kendali penuh.</p>
+        </details>
+        <details>
+          <summary>Kapan aku bisa lihat hasil pertamanya?</summary>
+          <p>Begitu brief lengkap, kami kirim draf kalender dan desain pertama dalam beberapa hari kerja. Kamu cek dan approve dulu sebelum apa pun tayang.</p>
+        </details>
+        <details>
+          <summary>Ada kontrak jangka panjang?</summary>
+          <p>Nggak ada. Kamu bebas pilih 1 bulan atau 3 bulan. Kalau ambil 3 bulan, langsung dapat diskon 10% untuk paket vibe dan layanan tambahan bulanan.</p>
+        </details>
+        <details>
+          <summary>Harus kasih password akun?</summary>
+          <p>Nggak perlu. Kami minta akses admin lewat fitur resmi tiap platform (Meta Business Suite / TikTok), dan kamu bisa cabut akses kapan saja.</p>
+        </details>
+        <details>
+          <summary>Kalau ritmenya kurang pas gimana?</summary>
+          <p>Tenang, kamu bisa upgrade, downgrade, atau tambah layanan di bulan berikutnya. Ritme memang dibuat fleksibel biar ngikutin fase bisnismu.</p>
+        </details>
+        <details>
+          <summary>Bayarnya lewat apa?</summary>
+          <p>Transfer bank, QRIS, dan e-wallet. Petunjuk pembayarannya dikirim setelah pesananmu dikonfirmasi tim kami.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 13. DARK INDIGO EDITORIAL FOOTER + DIRECT CONNECT STRIP -->
+<footer class="foot" aria-label="Footer Wonderall">
+  <div class="wrap">
+    <!-- Bagian Atas Footer: Brand Kiri + 3 Kolom Kanan -->
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Wonderall, kembali ke atas">
+          <span class="brand-star" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C13.3 8.1 15.9 10.7 22 12C15.9 13.3 13.3 15.9 12 22C10.7 15.9 8.1 13.3 2 12C8.1 10.7 10.7 8.1 12 2Z" fill="#D9F45B"/>
+            </svg>
+          </span>
+          <span>wonderall</span>
+        </a>
+        <p class="foot-desc">Digital Social Media Studio yang bikin akun bisnismu tampil rapi, konsisten, dan relevan</p>
+      </div>
+
+      <div class="foot-cols">
+        <!-- Kolom 1: Navigasi -->
+        <div class="foot-col">
+          <h3>Navigasi</h3>
+          <ul class="foot-links">
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#paket">Paket &amp; Ritme</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 2: Layanan (Scroll & Highlight Pulse) -->
+        <div class="foot-col">
+          <h3>Layanan</h3>
+          <ul class="foot-links">
+            <li><a href="#svc-planning" data-goto-service="planning">Content Planning</a></li>
+            <li><a href="#svc-feed" data-goto-service="feed">Feed &amp; Carousel</a></li>
+            <li><a href="#svc-video" data-goto-service="video">Short Video</a></li>
+            <li><a href="#svc-ads" data-goto-service="ads">Meta Ads</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Mulai -->
+        <div class="foot-col">
+          <h3>Mulai</h3>
+          <ul class="foot-links">
+            <li><button type="button" data-open="cart">Lihat Keranjang</button></li>
+            <li><a href="#paket">Pilih Vibe Konten</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL TAMBAHAN UTAMA: TERHUBUNG LANGSUNG (DIRECT CONNECT STRIP) -->
+    <div class="dc-strip" aria-labelledby="dc-heading">
+      <div class="dc-head">
+        <div class="dc-status" id="dc-heading">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Tersedia untuk proyek baru &mdash; Klik untuk langsung terhubung</span>
+        </div>
+        <span class="dc-status-tag">Direct Connect &bull; Fast Response</span>
+      </div>
+
+      <div class="dc-grid">
+        <!-- 1. WhatsApp -->
+        <a class="dc-card" id="dcWa" href="#" target="_blank" rel="noopener" aria-label="Chat langsung lewat WhatsApp Wonderall">
+          <span class="dc-ico wa" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </span>
+          <span class="dc-info">
+            <span class="dc-title">WhatsApp</span>
+            <span class="dc-sub">Chat langsung &middot; Fast response</span>
+          </span>
+          <span class="dc-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+
+        <!-- 2. Instagram -->
+        <a class="dc-card" id="dcIg" href="#" target="_blank" rel="noopener" aria-label="Buka Instagram Wonderall">
+          <span class="dc-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </span>
+          <span class="dc-info">
+            <span class="dc-title">Instagram</span>
+            <span class="dc-sub" id="dcIgHandle">@wonderall.id</span>
+          </span>
+          <span class="dc-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+
+        <!-- 3. TikTok -->
+        <a class="dc-card" id="dcTt" href="#" target="_blank" rel="noopener" aria-label="Buka TikTok Wonderall">
+          <span class="dc-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </span>
+          <span class="dc-info">
+            <span class="dc-title">TikTok</span>
+            <span class="dc-sub" id="dcTtHandle">@wonderall.id</span>
+          </span>
+          <span class="dc-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+
+        <!-- 4. Email + Tombol Mini Salin -->
+        <div class="dc-card dc-card-email">
+          <a class="dc-email-link" id="dcMail" href="#" aria-label="Kirim email kolaborasi ke Wonderall">
+            <span class="dc-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <span class="dc-info">
+              <span class="dc-title">Email</span>
+              <span class="dc-sub" id="dcMailLabel">halo@wonderall.id</span>
+            </span>
+          </a>
+          <button type="button" class="dc-copy-btn" id="dcCopyEmail" aria-label="Salin alamat email Wonderall">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Salin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Baris Paling Bawah Footer (Bottom Bar) -->
+    <div class="foot-bottom">
+      <span>&copy; 2026 Wonderall. Jasa sosial media marketing</span>
+      <div class="foot-bottom-actions">
+        <button type="button" class="foot-quick-btn" id="openOrderFormBtn">Buka Form Pesan</button>
+        <button type="button" class="top-pill-btn" id="backToTopBtn" aria-label="Kembali ke paling atas halaman">
+          <span>Kembali ke atas</span>
+          <span aria-hidden="true">&uarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SLIDE-OVER E-COMMERCE DRAWER (Keranjang -> Data kamu -> Selesai) -->
+<div class="scrim" data-close></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true" tabindex="-1">
+  <div class="sheet-head">
+    <div class="sheet-top">
+      <h2 id="sheetTitle">Keranjang</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup laci">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ol class="stepper" id="stepper">
+      <li class="on">01 Keranjang</li>
+      <li>02 Data kamu</li>
+      <li>03 Selesai</li>
+    </ol>
+  </div>
+
+  <!-- VIEW 1: CART -->
+  <section class="view" data-view="cart">
+    <div class="sheet-body">
+      <div class="empty-state" id="cartEmpty">
+        <div class="empty-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        </div>
+        <h3>Keranjang masih kosong</h3>
+        <p>Pilih satu vibe konten dulu, tambahan layanan bisa nyusul kapan aja.</p>
+        <a class="btn btn-primary" href="#paket" data-close>Lihat vibe konten</a>
+      </div>
+
+      <div id="cartFilled" hidden style="display:grid;gap:20px">
+        <ul class="cart-lines" id="cartLines"></ul>
+        <div>
+          <h3 class="sub-label">Durasi</h3>
+          <div class="seg" role="group" aria-label="Durasi berlangganan di keranjang">
+            <button type="button" data-months="1" aria-pressed="true">1 bulan</button>
+            <button type="button" data-months="3" aria-pressed="false">3 bulan <small>Hemat 10%</small></button>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub-label">Mau nambah sesuatu?</h3>
+          <div class="addons-grid" id="addonsCart" style="grid-template-columns:1fr"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-foot" id="cartFoot" hidden>
+      <div class="totals">
+        <div class="trow disc" id="cartDiscountRow" hidden><span>Diskon 3 bulan (10%)</span><span id="cartDiscount"></span></div>
+        <div class="trow big"><span>Total</span><span id="cartTotal"></span></div>
+      </div>
+      <p class="note-s">Dana iklan (jika ada) dibayar langsung ke platform dan belum termasuk di total ini.</p>
+      <button class="btn btn-primary btn-block" type="button" data-go="checkout">Lanjut isi data &rarr;</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: CHECKOUT -->
+  <section class="view" data-view="checkout" hidden>
+    <form id="orderForm" class="view" novalidate>
+      <div class="sheet-body">
+        <div class="mini-bar">
+          <span id="miniText"></span>
+          <b id="miniTotal"></b>
+        </div>
+        <button class="link-btn" type="button" data-go="cart">&larr; Ubah pesanan</button>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Nama lengkap</label>
+            <input class="in" id="f-name" name="name" type="text" autocomplete="name" placeholder="Nama kamu" aria-describedby="e-name">
+            <span class="err" id="e-name" role="alert"></span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-wa">Nomor WhatsApp</label>
+              <input class="in" id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" aria-describedby="e-wa">
+              <span class="err" id="e-wa" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input class="in" id="f-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" aria-describedby="e-email">
+              <span class="err" id="e-email" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-brand">Nama brand atau usaha</label>
+              <input class="in" id="f-brand" name="brand" type="text" autocomplete="organization" placeholder="Contoh: Kopi Teduh" aria-describedby="e-brand">
+              <span class="err" id="e-brand" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="f-handle">Akun sosmed <span class="opt">(opsional)</span></label>
+              <input class="in" id="f-handle" name="handle" type="text" placeholder="@namabrand">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-brief">Ceritain bisnismu <span class="opt">(opsional)</span></label>
+            <textarea class="in" id="f-brief" name="brief" placeholder="Produk utama, target audiens, dan goal yang pengin dicapai bulan ini."></textarea>
+          </div>
+
+          <fieldset class="pays">
+            <legend class="form-legend" style="margin-bottom:8px">Metode pembayaran</legend>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="transfer" checked>
+              <span><b>Transfer bank</b><small>Nomor rekening dikirim setelah pesanan dikonfirmasi</small></span>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="qris">
+              <span><b>QRIS</b><small>Scan langsung dari aplikasi bank atau e-wallet apa pun</small></span>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="pay" value="ewallet">
+              <span><b>E-wallet</b><small>Link pembayaran dikirim setelah pesanan dikonfirmasi</small></span>
+            </label>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Buat pesanan</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- VIEW 3: DONE -->
+  <section class="view" data-view="done" hidden>
+    <div class="sheet-body">
+      <div class="done-top">
+        <div class="ok-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Pesananmu sudah dibuat!</h3>
+        <span class="order-code" id="doneCode"></span>
+        <p id="doneNote" style="color:var(--ink-soft);font-size:0.92rem"></p>
+      </div>
+      <div class="summary-box" id="doneSummary"></div>
+    </div>
+
+    <div class="sheet-foot">
+      <a class="btn btn-primary btn-block" id="waBtn" href="#" target="_blank" rel="noopener" hidden>Kirim lewat WhatsApp</a>
+      <button class="btn btn-ghost btn-block" type="button" id="copyBtn">Salin ringkasan pesanan</button>
+      <button class="link-btn" type="button" data-close style="justify-self:center;padding:4px 0">Kembali ke beranda</button>
+    </div>
+  </section>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     CONFIG — GANTI BAGIAN INI DENGAN KONTAK & IDENTITAS WONDERALL MILIKMU
+     Semua tautan WhatsApp, Instagram, TikTok, dan Email di footer & checkout
+     akan otomatis terhubung mengikuti data di bawah ini.
+     ======================================================================== */
+  const CONFIG = {
+    // URL/path file logo (kosongkan '' untuk memakai ikon bintang lime bawaan)
+    logo: '',
+
+    // URL/path foto di bagian Tentang Kami (kosongkan '' untuk memakai monogram W)
+    photo: '',
+
+    // Nama pendiri atau tim (opsional, contoh: 'Tim Kreatif Wonderall')
+    founder: '',
+
+    // Cerita brand di bagian Tentang Kami (satu string per paragraf)
+    story: [
+      'Wonderall hadir buat bisnis yang pengin tampil rapi, konsisten, dan langsung dipercaya di sosial media. Kami mulai dari pertanyaan sederhana: apa yang pengin diingat audiens begitu mampir ke profilmu?',
+      'Dari jawaban itu, kami susun ritme konten, visual yang clean, dan jadwal tayang yang terukur. Setiap bulan hasilnya dievaluasi berbasis data, bukan sekadar feeling doang.'
+    ],
+
+    // Nomor WhatsApp format internasional tanpa tanda + (contoh: '6281234567890')
+    whatsapp: '6281234567890',
+
+    // Pesan pembuka otomatis saat tombol WhatsApp di footer diklik
+    whatsappGreeting: 'Halo Wonderall! Aku mau tanya-tanya soal jasa kelola sosial media dong.',
+
+    // Alamat email resmi untuk tombol Email & tombol Salin di footer
+    email: 'halo@wonderall.id',
+
+    // Username Instagram (boleh pakai @ atau tanpa @, otomatis diarahkan ke instagram.com)
+    instagram: '@wonderall.id',
+
+    // Username TikTok (boleh pakai @ atau tanpa @, otomatis diarahkan ke tiktok.com)
+    tiktok: '@wonderall.id'
+  };
+  /* ======================================================================== */
+
+  const CART_KEY = 'wonderall-cart-v4';
+  const THEME_KEY = 'wonderall-theme';
+
+  // Data Paket Utama
+  const PACKAGES = [
+    {
+      id: 'rintis',
+      no: '01',
+      name: 'Rintis',
+      short: 'Mau dikenal dulu',
+      goal: 'Cocok buat usaha yang baru mulai dan pengin feed-nya tampil rapi & kredibel dulu',
+      price: 1500000,
+      feed: 12,
+      video: 0,
+      items: [
+        '12 desain feed & carousel per bulan',
+        '1 platform pilihan (Instagram atau TikTok)',
+        'Kalender konten, copywriting caption, & riset hashtag',
+        'Laporan performa 1x per bulan'
+      ]
+    },
+    {
+      id: 'tumbuh',
+      no: '02',
+      name: 'Tumbuh',
+      short: 'Mau ramai terus',
+      mid: true,
+      goal: 'Cocok buat brand yang ingin jangkauan naik konsisten tiap minggu lewat visual + video',
+      price: 3500000,
+      feed: 20,
+      video: 8,
+      items: [
+        '20 desain feed & carousel per bulan',
+        '8 video pendek Reels atau TikTok per bulan',
+        'Instagram dan TikTok terkelola',
+        'Balas komentar & DM di jam kerja',
+        'Laporan 2x per bulan lengkap dengan saran optimasi'
+      ]
+    },
+    {
+      id: 'puncak',
+      no: '03',
+      name: 'Puncak',
+      short: 'Mau laku keras',
+      goal: 'Cocok buat bisnis yang siap scale-up penjualan lewat iklan terarah dan pantauan ketat',
+      price: 6500000,
+      feed: 30,
+      video: 16,
+      items: [
+        '30 desain feed & carousel per bulan',
+        '16 video pendek Reels/TikTok per bulan',
+        'Instagram, TikTok, dan Facebook',
+        'Setup & optimasi Meta Ads (dana iklan terpisah)',
+        'Nyapa audiens & respon pesan setiap hari',
+        'Laporan mingguan + 1 sesi strategi per bulan'
+      ]
+    }
+  ];
+
+  // Data Layanan Tambahan (Add-ons)
+  const ADDONS = [
+    { id: 'reels4', name: '+4 video Reels atau TikTok', desc: 'Produksi video pendek lengkap dengan hook, editing, & audio tren', price: 600000, recurring: true },
+    { id: 'ads', name: 'Kelola iklan Meta Ads', desc: 'Biaya jasa kelola & optimasi, dana iklan dibayar langsung ke platform', price: 900000, recurring: true },
+    { id: 'audit', name: 'Audit akun & riset kompetitor', desc: 'Bedah profil menyeluruh, benchmark kompetitor, dan peluang konten', price: 500000, recurring: false },
+    { id: 'photo', name: 'Sesi foto produk (20 foto)', desc: 'Foto produk estetik & clean untuk kebutuhan feed serta katalog', price: 750000, recurring: false }
+  ];
+
+  // Data Weekly Rhythm ("Di Balik Layar")
+  const WEEK_DAYS = [
+    { day: 'Sen', full: 'Senin', title: 'Riset & rencana', short: 'Intip tren & insight minggu lalu.', detail: 'Tim kami audit angka minggu sebelumnya, kurasi audio & format yang lagi naik, lalu kunci angle konten pekan ini.' },
+    { day: 'Sel', full: 'Selasa', title: 'Produksi desain', short: 'Feed, carousel, & story digarap.', detail: 'Desainer garap visual feed dan slide carousel sesuai brand guideline biar tampilan profilmu tetap clean dan konsisten.' },
+    { day: 'Rab', full: 'Rabu', title: 'Tayang & nyapa', short: 'Konten naik, komentar dibalas.', detail: 'Konten tayang di jam aktif audiens, dilanjutkan interaksi organik di kolom komentar dan DM supaya engagement terjaga.' },
+    { day: 'Kam', full: 'Kamis', title: 'Produksi video', short: 'Shooting & edit video pendek.', detail: 'Pembuatan Reels & TikTok dengan hook 3 detik yang tajam, subtitle rapi, dan pacing yang bikin penonton betah sampai habis.' },
+    { day: 'Jum', full: 'Jumat', title: 'Kamu approve', short: 'Draft minggu depan dikirim.', detail: 'Semua materi minggu depan masuk ke board approval. Kamu tinggal cek, kasih catatan kalau perlu, dan klik setuju.' },
+    { day: 'Sab', full: 'Sabtu', title: 'Catat angka', short: 'Performa minggu ini dirapikan.', detail: 'Reach, save, share, dan klik profil dicatat rapi buat bahan evaluasi bulanan yang gampang dibaca.' },
+    { day: 'Min', full: 'Minggu', title: 'Jalan otomatis', short: 'Konten terjadwal tayang sendiri.', detail: 'Semua konten weekend sudah terjadwal otomatis. Akunmu tetap aktif dan relevan sementara kamu bisa santai.' }
+  ];
+
+  // Contoh Ide Konten untuk Kalender 30 Hari Interaktif
+  const FEED_TOPICS = [
+    'Carousel: 3 Alasan Brand-mu Beda dari Kompetitor',
+    'Single Post: Highlight Produk Best-Seller + Benefit',
+    'Carousel Edukasi: Tips Praktis yang Paling Sering Dicari Audiens',
+    'Visual Testimoni: Review Jujur Pembeli dengan Layout Editorial',
+    'Soft-Selling: Cara Pakai Produk untuk Aktivitas Sehari-hari',
+    'Mini Quiz Interaktif: Bikin Audiens Ramai di Kolom Komentar',
+    'Infografis Clean: Mitos vs Fakta di Industri Bisnismu',
+    'Promo Terbatas: Pengumuman Penawaran Spesial Akhir Pekan',
+    'Storytelling Brand: Cerita di Balik Lahirnya Produk Unggulan',
+    'Checklist Praktis: Konten Saveable yang Naikin Reach Organik'
+  ];
+  const VIDEO_TOPICS = [
+    'Reels: Behind the Scene Packing + Hook 3 Detik',
+    'TikTok Trend: Adaptasi Audio Viral Relevan Sama Brand',
+    'Reels POV: Masalah Sehari-hari & Solusi Cepat dari Produkmu',
+    'Video Unboxing Aesthetic: Detail Tekstur & Packaging',
+    'Mini Vlog 15 Detik: Sehari di Studio / Proses Pembuatan',
+    'Before–After Visual: Transformasi Nyata Pakai Produkmu',
+    'Q&A Cepat: Jawab Pertanyaan Paling Sering Masuk di DM',
+    'Hook Penasaran: "Jarang yang Tahu Fitur Ini..."'
+  ];
+
+  // Data Simulasi HP Hero (Sebelum vs Bareng Wonderall)
+  const PHONE_DATA = {
+    after: {
+      bio: 'Rapi • Konsisten • High-Convert',
+      stat: 'ER 6.8%',
+      pills: [
+        { dot: '#10B981', text: '+340% Reach bulan ini' },
+        { dot: '#5B2EFF', text: 'Draft disetujui ✓' },
+        { dot: '#D9F45B', text: 'Jadwal aman 30 hari' }
+      ],
+      tiles: [
+        { tag: 'PROMO', title: 'New Drop', bg: '#D9F45B', dark: false },
+        { tag: 'REELS', title: '▶ 18.4K', bg: '#5B2EFF', dark: true },
+        { tag: 'TIPS', title: '3 Cara', bg: '#FFE4F2', dark: false },
+        { tag: 'SLIDE', title: 'Guide 1/5', bg: '#DFF4FF', dark: false },
+        { tag: 'STORY', title: 'Brand DNA', bg: '#121024', dark: true },
+        { tag: 'QUIZ', title: 'Pilih A/B', bg: '#E8E0FF', dark: false },
+        { tag: 'REELS', title: '▶ 24.1K', bg: '#251D52', dark: true },
+        { tag: 'TESTI', title: '★ 4.9/5', bg: '#F4F4F9', dark: false },
+        { tag: 'TIPS', title: 'Save Ini', bg: '#D9F45B', dark: false },
+        { tag: 'BTS', title: 'Packing', bg: '#DFF4FF', dark: false },
+        { tag: 'REELS', title: '▶ 12.9K', bg: '#5B2EFF', dark: true },
+        { tag: 'NEW', title: 'Batch 04', bg: '#FFE4F2', dark: false }
+      ]
+    },
+    before: {
+      bio: 'Upload kalau sempat aja...',
+      stat: 'ER 0.9%',
+      pills: [
+        { dot: '#D92D20', text: 'Reach stagnan 3 bulan' },
+        { dot: '#7C7A94', text: 'Upload random' },
+        { dot: '#7C7A94', text: 'Bingung mau post apa' }
+      ],
+      tiles: [
+        { tag: 'POST', title: 'Foto gelap', bg: '#E6E6EC', dark: false },
+        { tag: 'RANDOM', title: 'Teks penuh', bg: '#DCDCE4', dark: false },
+        { tag: '14 HARI', title: 'Kosong...', bg: '#ECECF2', dark: false },
+        { tag: 'PROMO', title: 'Crop kepotong', bg: '#E2E2EA', dark: false },
+        { tag: 'REPOST', title: 'Burem', bg: '#E8E8F0', dark: false },
+        { tag: 'SKIP', title: '0 komen', bg: '#DDDDE6', dark: false },
+        { tag: 'LUPA', title: 'Tanpa caption', bg: '#EAEAF0', dark: false },
+        { tag: 'POST', title: 'Font nabrak', bg: '#E0E0E8', dark: false },
+        { tag: 'VIDEO', title: '▶ 112 views', bg: '#D8D8E2', dark: false },
+        { tag: 'RANDOM', title: 'Stok lama', bg: '#E6E6EE', dark: false },
+        { tag: 'POST', title: 'Nggak konsisten', bg: '#DFDFE8', dark: false },
+        { tag: 'PROMO', title: 'Sepi klik', bg: '#E8E8F0', dark: false }
+      ]
+    }
+  };
+
+  const PAY_LABELS = { transfer: 'Transfer bank', qris: 'QRIS', ewallet: 'E-wallet' };
+  const CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const X_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const SUN_SVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const rupiah = n => 'Rp\u00A0' + Math.round(n).toLocaleString('id-ID');
+
+  /* ========================================================================
+     HELPER SALIN TEKS KE CLIPBOARD (Aman di dalam iframe & browser modern)
+     ======================================================================== */
+  function copyToClipboard(text, onSuccess, onFallback) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) {
+        if (onSuccess) onSuccess();
+        return;
+      }
+    } catch (e) {}
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => { if (onSuccess) onSuccess(); })
+        .catch(() => { if (onFallback) onFallback(); });
+    } else if (onFallback) {
+      onFallback();
+    }
+  }
+
+  /* ========================================================================
+     THEME MANAGEMENT (Light / Studio Night Dark Mode)
+     ======================================================================== */
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    const btn = $('#themeToggle');
+    const icon = $('#themeIcon');
+    if (btn && icon) {
+      icon.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+    }
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+  }
+
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  })();
+
+  $('#themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  /* ========================================================================
+     MOBILE MENU TOGGLE
+     ======================================================================== */
+  const menuBtn = $('#menuToggle');
+  const mobileNav = $('#mobileNav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.addEventListener('click', e => {
+      if (e.target.closest('a')) {
+        mobileNav.hidden = true;
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ========================================================================
+     HERO INTERACTIVE PHONE ("Sebelum" vs "Bareng Wonderall")
+     ======================================================================== */
+  function renderPhone(mode) {
+    const data = PHONE_DATA[mode] || PHONE_DATA.after;
+    const stage = $('#phoneStage');
+    stage.setAttribute('data-mode', mode);
+    $$('[data-phone-mode]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.phoneMode === mode));
+    });
+    $('#phBio').textContent = data.bio;
+    $('#phStat').textContent = data.stat;
+
+    data.pills.forEach((p, idx) => {
+      const el = $('#fp' + (idx + 1));
+      if (!el) return;
+      el.innerHTML = '<span class="dot" style="background:' + p.dot + '"></span><span>' + p.text + '</span>';
+    });
+
+    $('#phGrid').innerHTML = data.tiles.map(t =>
+      '<div class="ph-tile' + (t.dark ? ' dark-tile' : '') + '" style="background:' + t.bg + '">' +
+        '<span class="ph-tile-tag">' + t.tag + '</span>' +
+        '<span class="ph-tile-title">' + t.title + '</span>' +
+      '</div>'
+    ).join('');
+  }
+  renderPhone('after');
+
+  /* ========================================================================
+     BENTO 03 INTERACTIVE APPROVAL DEMO
+     ======================================================================== */
+  document.addEventListener('click', e => {
+    const demoBtn = e.target.closest('[data-demo]');
+    if (!demoBtn) return;
+    const mode = demoBtn.dataset.demo;
+    $$('[data-demo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.demo === mode)));
+    const st = $('#demoStatus');
+    if (mode === 'ok') {
+      st.textContent = 'Siap Tayang ✓';
+      st.classList.remove('rev');
+    } else {
+      st.textContent = 'Catatan Revisi Terkirim';
+      st.classList.add('rev');
+    }
+  });
+
+  /* ========================================================================
+     WEEKLY RHYTHM INTERACTIVE SELECTOR
+     ======================================================================== */
+  let activeWeekDay = 0;
+  function renderWeek() {
+    $('#weekGrid').innerHTML = WEEK_DAYS.map((w, i) =>
+      '<button type="button" class="week-item" data-week-idx="' + i + '" aria-pressed="' + (i === activeWeekDay) + '">' +
+        '<span class="week-day">' + w.day + '</span>' +
+        '<b>' + w.title + '</b>' +
+        '<span class="desc">' + w.short + '</span>' +
+      '</button>'
+    ).join('');
+    const cur = WEEK_DAYS[activeWeekDay];
+    $('#weekFocusTag').textContent = 'FOKUS ' + cur.full.toUpperCase();
+    $('#weekFocusTxt').textContent = cur.detail;
+  }
+  renderWeek();
+
+  /* ========================================================================
+     CART STATE & CALCULATIONS
+     ======================================================================== */
+  function loadState() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CART_KEY));
+      if (v && typeof v === 'object') {
+        const addons = {};
+        Object.keys(v.addons || {}).forEach(k => {
+          if (ADDONS.some(a => a.id === k)) addons[k] = true;
+        });
+        return {
+          pkg: PACKAGES.some(p => p.id === v.pkg) ? v.pkg : null,
+          months: v.months === 3 ? 3 : 1,
+          addons
+        };
+      }
+    } catch (e) {}
+    return { pkg: null, months: 1, addons: {} };
+  }
+
+  const state = loadState();
+  function saveState() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function calcCart() {
+    const m = state.months;
+    const lines = [];
+    let recurring = 0;
+    let total = 0;
+    const p = PACKAGES.find(x => x.id === state.pkg);
+    if (p) {
+      const amt = p.price * m;
+      lines.push({
+        key: 'pkg',
+        label: 'Vibe ' + p.name,
+        sub: rupiah(p.price) + ' × ' + m + ' bulan',
+        amount: amt
+      });
+      recurring += amt;
+      total += amt;
+    }
+    ADDONS.forEach(a => {
+      if (!state.addons[a.id]) return;
+      const amt = a.recurring ? a.price * m : a.price;
+      lines.push({
+        key: a.id,
+        label: a.name,
+        sub: a.recurring ? rupiah(a.price) + ' × ' + m + ' bulan' : 'Sekali bayar',
+        amount: amt
+      });
+      if (a.recurring) recurring += amt;
+      total += amt;
+    });
+    const discount = m === 3 ? Math.round(recurring * 0.1) : 0;
+    return { lines, discount, total: total - discount, count: lines.length, months: m, pkg: p };
+  }
+
+  /* ========================================================================
+     INTERACTIVE 30-DAY CALENDAR & PACKAGES
+     ======================================================================== */
+  function spreadDays(n, offset) {
+    const map = new Map();
+    if (n <= 0) return map;
+    for (let i = 0; i < n; i++) {
+      const dayIdx = Math.floor((i + offset) * 30 / n);
+      map.set(dayIdx, i);
+    }
+    return map;
+  }
+
+  let activePkgView = 'tumbuh';
+  let activeCalDay = 2;
+
+  function getDayPlan(pkg, dayIdx) {
+    const feedMap = spreadDays(pkg.feed, 0.5);
+    const vidMap = spreadDays(pkg.video, 0.75);
+    const hasF = feedMap.has(dayIdx);
+    const hasV = vidMap.has(dayIdx);
+    const dayNum = dayIdx + 1;
+
+    if (hasF && hasV) {
+      const vTopic = VIDEO_TOPICS[vidMap.get(dayIdx) % VIDEO_TOPICS.length];
+      return {
+        badge: 'Hari ' + dayNum + ' • Feed + Video',
+        rest: false,
+        text: vTopic + ' + desain feed pendukung di hari yang sama.'
+      };
+    }
+    if (hasV) {
+      return {
+        badge: 'Hari ' + dayNum + ' • Video Pendek',
+        rest: false,
+        text: VIDEO_TOPICS[vidMap.get(dayIdx) % VIDEO_TOPICS.length]
+      };
+    }
+    if (hasF) {
+      return {
+        badge: 'Hari ' + dayNum + ' • Feed / Carousel',
+        rest: false,
+        text: FEED_TOPICS[feedMap.get(dayIdx) % FEED_TOPICS.length]
+      };
+    }
+    return {
+      badge: 'Hari ' + dayNum + ' • Hari Istirahat',
+      rest: true,
+      text: 'Fokus balas komentar, interaksi Story ringan, dan pantau performa konten sebelumnya.'
+    };
+  }
+
+  function updateCalPreview(pkg) {
+    const plan = getDayPlan(pkg, activeCalDay);
+    const badge = $('#dpBadge');
+    const text = $('#dpText');
+    if (badge && text) {
+      badge.textContent = plan.badge;
+      badge.className = 'dp-badge' + (plan.rest ? ' rest' : '');
+      text.textContent = plan.text;
+    }
+    $$('.cal-day').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.calDay) === activeCalDay);
+    });
+  }
+
+  function renderPlans() {
+    const m = state.months;
+    $('#path').innerHTML = PACKAGES.map(p =>
+      '<button type="button" class="stage-btn" data-stage="' + p.id + '" aria-pressed="' + (activePkgView === p.id) + '">' +
+        '<span class="stage-no">' + (state.pkg === p.id ? CHECK_SVG : p.no) + '</span>' +
+        '<span><small>Vibe ' + p.name + '</small><b>' + p.short + '</b></span>' +
+      '</button>'
+    ).join('');
+
+    const p = PACKAGES.find(x => x.id === activePkgView) || PACKAGES[1];
+    const inCart = state.pkg === p.id;
+    const perMonth = p.price * (m === 3 ? 0.9 : 1);
+    const vidTxt = p.video ? p.video + ' video pendek' : 'tanpa video';
+
+    const feedMap = spreadDays(p.feed, 0.5);
+    const vidMap = spreadDays(p.video, 0.75);
+
+    if (!feedMap.has(activeCalDay) && !vidMap.has(activeCalDay)) {
+      const firstScheduled = Array.from(vidMap.keys())[0] ?? Array.from(feedMap.keys())[0] ?? 0;
+      activeCalDay = firstScheduled;
+    }
+
+    let calHTML = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+      .map(d => '<span class="cal-dow">' + d + '</span>').join('');
+
+    for (let d = 0; d < 30; d++) {
+      const hf = feedMap.has(d);
+      const hv = vidMap.has(d);
+      const cls = ['cal-day'];
+      if (hf) cls.push('has-feed');
+      if (hv) cls.push('has-video');
+      if (d === activeCalDay) cls.push('active');
+      calHTML +=
+        '<button type="button" class="' + cls.join(' ') + '" data-cal-day="' + d + '" aria-label="Hari ' + (d + 1) + '">' +
+          '<span>' + (d + 1) + '</span>' +
+          ((hf || hv) ? '<span class="cal-dots">' + (hf ? '<i class="dot-f"></i>' : '') + (hv ? '<i class="dot-v"></i>' : '') + '</span>' : '') +
+        '</button>';
+    }
+
+    const box = $('#ritme');
+    box.className = 'ritme-box reveal in' + (inCart ? ' in-cart' : '');
+    box.innerHTML =
+      '<div class="r-info">' +
+        '<div class="r-head">' +
+          '<h3 class="r-name">' + p.name + '</h3>' +
+          (p.mid ? '<span class="r-pill">Paling Seimbang</span>' : '') +
+        '</div>' +
+        '<p class="r-goal">' + p.goal + '.</p>' +
+        '<p class="r-price"><b>' + rupiah(perMonth) + '</b><span>/ bulan</span></p>' +
+        '<p class="r-bill">' + (m === 3
+          ? 'Ditagih ' + rupiah(perMonth * 3) + ' untuk 3 bulan. Hemat ' + rupiah(p.price * 3 * 0.1) + '.'
+          : 'Ditagih per bulan, fleksibel berhenti atau ganti vibe kapan saja.') + '</p>' +
+        '<ul class="r-list">' + p.items.map(item =>
+          '<li><span class="r-ck">' + CHECK_SVG + '</span><span>' + item + '</span></li>'
+        ).join('') + '</ul>' +
+        '<button type="button" class="btn ' + (inCart ? 'btn-lime' : 'btn-primary') + ' btn-block" data-pick="' + p.id + '">' +
+          (inCart ? 'Dipilih • Buka keranjang' : 'Pilih vibe ' + p.name) +
+        '</button>' +
+      '</div>' +
+      '<div class="r-cal">' +
+        '<div class="r-cal-head">' +
+          '<div><h4>30 harimu bareng ' + p.name + '</h4><p class="r-cal-sub">' + p.feed + ' desain &amp; ' + vidTxt + ', disebar merata.</p></div>' +
+          '<span class="cal-hint">Klik / hover tanggal</span>' +
+        '</div>' +
+        '<div class="cal-grid" id="calGrid">' + calHTML + '</div>' +
+        '<div class="day-preview" aria-live="polite">' +
+          '<span class="dp-badge" id="dpBadge"></span>' +
+          '<span class="dp-text" id="dpText"></span>' +
+        '</div>' +
+        '<div class="cal-legend" aria-hidden="true">' +
+          '<span><i class="dot-f"></i> Desain feed / carousel</span>' +
+          (p.video ? '<span><i class="dot-v"></i> Video pendek (Reels/TikTok)</span>' : '') +
+          '<span><i class="cal-sw"></i> Hari istirahat konten</span>' +
+        '</div>' +
+      '</div>';
+
+    updateCalPreview(p);
+  }
+
+  function addonCardHTML(a) {
+    return '<label class="addon-card">' +
+      '<input type="checkbox" data-addon="' + a.id + '">' +
+      '<span class="addon-main"><b>' + a.name + '</b><small>' + a.desc + '</small></span>' +
+      '<span class="addon-price">' + rupiah(a.price) + '<small>' + (a.recurring ? '/ bulan' : 'sekali bayar') + '</small></span>' +
+    '</label>';
+  }
+
+  function updateMonthsUI() {
+    $$('[data-months]').forEach(b => {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.months) === state.months));
+    });
+  }
+
+  function updateAddonsUI() {
+    $$('[data-addon]').forEach(input => {
+      input.checked = Boolean(state.addons[input.dataset.addon]);
+      input.closest('.addon-card').classList.toggle('on', input.checked);
+    });
+  }
+
+  function renderCart() {
+    const c = calcCart();
+    $('#cartEmpty').hidden = c.count > 0;
+    $('#cartFilled').hidden = c.count === 0;
+    $('#cartFoot').hidden = c.count === 0;
+
+    $('#cartLines').innerHTML = c.lines.map(l =>
+      '<li class="cart-line">' +
+        '<div><b>' + l.label + '</b><small>' + l.sub + '</small></div>' +
+        '<span class="cart-amt">' + rupiah(l.amount) + '</span>' +
+        '<button type="button" class="rm-btn" data-remove="' + l.key + '" aria-label="Hapus ' + l.label + '">' + X_SVG + '</button>' +
+      '</li>'
+    ).join('');
+
+    $('#cartDiscountRow').hidden = !c.discount;
+    $('#cartDiscount').textContent = '−' + rupiah(c.discount);
+    $('#cartTotal').textContent = rupiah(c.total);
+
+    const badge = $('#cartCount');
+    badge.textContent = c.count;
+    badge.hidden = c.count === 0;
+    badge.closest('button').setAttribute('aria-label', 'Buka keranjang, ' + c.count + ' item');
+  }
+
+  function renderAll() {
+    renderPlans();
+    renderCart();
+    updateMonthsUI();
+    updateAddonsUI();
+  }
+
+  /* ========================================================================
+     SLIDE-OVER DRAWER & CONFETTI CELEBRATION
+     ======================================================================== */
+  const sheet = $('#sheet');
+  const VIEWS = ['cart', 'checkout', 'done'];
+  const TITLES = { cart: 'Keranjang', checkout: 'Data kamu', done: 'Pesanan dibuat' };
+  let currentView = 'cart';
+  let lastOrder = null;
+  let lastFocus = null;
+
+  function setInert(on) {
+    $$('.ticker, header.nav-wrap, main, footer').forEach(el => { el.inert = on; });
+  }
+
+  function renderMini() {
+    const c = calcCart();
+    const parts = [];
+    if (c.pkg) parts.push('Vibe ' + c.pkg.name + ' • ' + c.months + ' bln');
+    const extra = c.count - (c.pkg ? 1 : 0);
+    if (extra > 0) parts.push(extra + ' add-on');
+    $('#miniText').textContent = parts.join(' + ');
+    $('#miniTotal').textContent = rupiah(c.total);
+    $('#submitBtn').textContent = 'Buat pesanan • ' + rupiah(c.total);
+  }
+
+  function fireConfetti() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    const colors = ['#5B2EFF', '#D9F45B', '#FFE4F2', '#DFF4FF', '#10B981'];
+    const cx = window.innerWidth - Math.min(250, window.innerWidth / 2);
+    const cy = 150;
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      const angle = (Math.PI * 2 * i) / 28 + (Math.random() * 0.4);
+      const dist = 70 + Math.random() * 140;
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--dy', (Math.sin(angle) * dist + 90) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 520 - 260) + 'deg');
+      layer.appendChild(p);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 1500);
+  }
+
+  function renderDone() {
+    if (!lastOrder) { setView('cart'); return; }
+    $('#doneCode').textContent = lastOrder.code;
+    $('#doneSummary').textContent = lastOrder.text;
+    const wa = $('#waBtn');
+    const waClean = String(CONFIG.whatsapp || '').replace(/\D/g, '');
+    if (waClean) {
+      wa.hidden = false;
+      wa.href = 'https://wa.me/' + waClean + '?text=' + encodeURIComponent(lastOrder.text);
+      $('#doneNote').textContent = 'Kirim ringkasan ini lewat WhatsApp supaya tim kami bisa konfirmasi pesanan dan kirim instruksi pembayaran.';
+    } else {
+      wa.hidden = true;
+      $('#doneNote').textContent = 'Salin ringkasan di bawah lalu kirim ke tim Wonderall untuk konfirmasi pesanan dan instruksi pembayaran.';
+    }
+  }
+
+  function setView(v) {
+    currentView = v;
+    VIEWS.forEach(n => { $('[data-view="' + n + '"]').hidden = n !== v; });
+    const idx = VIEWS.indexOf(v);
+    $$('#stepper li').forEach((li, i) => {
+      li.classList.toggle('on', i === idx);
+      li.classList.toggle('done', i < idx);
+    });
+    $('#sheetTitle').textContent = TITLES[v];
+    $$('.sheet-body').forEach(b => { b.scrollTop = 0; });
+    if (v === 'checkout') renderMini();
+    if (v === 'done') renderDone();
+  }
+
+  function openSheet(v) {
+    if (!document.body.classList.contains('sheet-open')) lastFocus = document.activeElement;
+    setView(v);
+    document.body.classList.add('sheet-open');
+    setInert(true);
+    sheet.setAttribute('aria-hidden', 'false');
+    setTimeout(() => sheet.focus({ preventScroll: true }), 40);
+  }
+
+  function closeSheet() {
+    if (!document.body.classList.contains('sheet-open')) return;
+    document.body.classList.remove('sheet-open');
+    setInert(false);
+    sheet.setAttribute('aria-hidden', 'true');
+    const target = lastFocus && lastFocus.isConnected ? lastFocus : $('.cart-btn');
+    if (target && target.focus) target.focus({ preventScroll: true });
+    if (currentView === 'done') setTimeout(() => setView('cart'), 320);
+  }
+
+  /* ========================================================================
+     TOAST NOTIFICATION
+     ======================================================================== */
+  let toastTimer;
+  function flash(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  /* ========================================================================
+     HIGHLIGHT PULSE LAYANAN (Saat link Layanan di Footer diklik)
+     ======================================================================== */
+  let highlightTimer;
+  function scrollToAndHighlightService(serviceKey) {
+    const card = $('[data-service="' + serviceKey + '"]');
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $$('.svc-card.svc-highlight').forEach(el => el.classList.remove('svc-highlight'));
+    // Force reflow agar animasi selalu berulang dengan mulus
+    void card.offsetWidth;
+    card.classList.add('svc-highlight');
+    clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(() => card.classList.remove('svc-highlight'), 2000);
+  }
+
+  /* ========================================================================
+     CHECKOUT FORM VALIDATION & ORDER GENERATION
+     ======================================================================== */
+  const form = $('#orderForm');
+  const REQ_FIELDS = ['name', 'wa', 'email', 'brand'];
+
+  function setErr(field, msg) {
+    const el = $('#f-' + field);
+    const er = $('#e-' + field);
+    er.textContent = msg || '';
+    if (msg) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+  }
+
+  form.addEventListener('input', e => {
+    if (e.target.name && REQ_FIELDS.includes(e.target.name)) {
+      setErr(e.target.name, '');
+    }
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const c = calcCart();
+    if (c.count === 0) { setView('cart'); return; }
+
+    const fd = new FormData(form);
+    const val = {
+      name: String(fd.get('name') || '').trim(),
+      wa: String(fd.get('wa') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      brand: String(fd.get('brand') || '').trim(),
+      handle: String(fd.get('handle') || '').trim(),
+      brief: String(fd.get('brief') || '').trim(),
+      pay: String(fd.get('pay') || 'transfer')
+    };
+
+    const errs = {};
+    if (val.name.length < 2) errs.name = 'Tulis nama lengkapmu ya.';
+    const digits = val.wa.replace(/\D/g, '');
+    const normWa = digits.startsWith('62') ? digits : (digits.startsWith('0') ? '62' + digits.slice(1) : digits);
+    if (!/^62\d{8,12}$/.test(normWa)) errs.wa = 'Masukkan nomor WhatsApp aktif, contoh 0812 3456 7890.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.email)) errs.email = 'Alamat email belum valid, contoh nama@email.com.';
+    if (val.brand.length < 2) errs.brand = 'Tulis nama brand atau usahamu.';
+
+    REQ_FIELDS.forEach(k => setErr(k, errs[k]));
+    const firstErr = REQ_FIELDS.find(k => errs[k]);
+    if (firstErr) { $('#f-' + firstErr).focus(); return; }
+
+    const now = new Date();
+    const yy = String(now.getFullYear()).slice(2);
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let rnd = '';
+    for (let i = 0; i < 4; i++) rnd += alpha[Math.floor(Math.random() * alpha.length)];
+    const code = 'WND-' + yy + mm + dd + '-' + rnd;
+
+    const lines = [
+      'Pesanan Wonderall ' + code,
+      '',
+      'Nama: ' + val.name,
+      'WhatsApp: ' + val.wa,
+      'Email: ' + val.email,
+      'Brand: ' + val.brand
+    ];
+    if (val.handle) lines.push('Akun sosmed: ' + val.handle);
+    lines.push('', 'Pesanan:');
+    c.lines.forEach(l => lines.push('- ' + l.label + ' (' + l.sub + '): ' + rupiah(l.amount)));
+    if (c.discount) lines.push('Diskon 3 bulan: -' + rupiah(c.discount));
+    lines.push('Total: ' + rupiah(c.total));
+    lines.push('Pembayaran: ' + (PAY_LABELS[val.pay] || val.pay));
+    if (val.brief) lines.push('', 'Catatan: ' + val.brief);
+
+    lastOrder = { code, text: lines.join('\n').replace(/\u00A0/g, ' ') };
+
+    state.pkg = null;
+    state.addons = {};
+    saveState();
+    form.reset();
+    renderAll();
+    setView('done');
+    fireConfetti();
+  });
+
+  // Salin Ringkasan Pesanan
+  $('#copyBtn').addEventListener('click', () => {
+    if (!lastOrder) return;
+    const btn = $('#copyBtn');
+    copyToClipboard(
+      lastOrder.text,
+      () => {
+        btn.textContent = 'Tersalin ✓';
+        flash('Ringkasan pesanan berhasil disalin');
+        setTimeout(() => { btn.textContent = 'Salin ringkasan pesanan'; }, 2200);
+      },
+      () => {
+        const range = document.createRange();
+        range.selectNodeContents($('#doneSummary'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        flash('Teks sudah dipilih, silakan salin manual');
+      }
+    );
+  });
+
+  /* ========================================================================
+     FOOTER INTERACTIVE HANDLERS (Copy Email, Buka Form Pesan, Back To Top)
+     ======================================================================== */
+  $('#dcCopyEmail').addEventListener('click', () => {
+    const emailAddr = String(CONFIG.email || 'halo@wonderall.id').trim();
+    const btn = $('#dcCopyEmail');
+    const labelSpan = btn.querySelector('span');
+    copyToClipboard(
+      emailAddr,
+      () => {
+        btn.classList.add('copied');
+        if (labelSpan) labelSpan.textContent = 'Disalin ✓';
+        flash('Email berhasil disalin');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          if (labelSpan) labelSpan.textContent = 'Salin';
+        }, 2000);
+      },
+      () => {
+        flash('Email: ' + emailAddr);
+      }
+    );
+  });
+
+  $('#openOrderFormBtn').addEventListener('click', () => {
+    const c = calcCart();
+    if (c.count > 0) {
+      openSheet('checkout');
+    } else {
+      openSheet('cart');
+      flash('Pilih vibe konten dulu sebelum mengisi form pesan');
+    }
+  });
+
+  $('#backToTopBtn').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ========================================================================
+     GLOBAL EVENT DELEGATION
+     ======================================================================== */
+  document.addEventListener('click', e => {
+    // Footer Layanan -> Scroll + Highlight Pulse
+    const svcLink = e.target.closest('[data-goto-service]');
+    if (svcLink) {
+      e.preventDefault();
+      scrollToAndHighlightService(svcLink.dataset.gotoService);
+      return;
+    }
+
+    // Hero Phone Mode Switch
+    const phoneBtn = e.target.closest('[data-phone-mode]');
+    if (phoneBtn) {
+      renderPhone(phoneBtn.dataset.phoneMode);
+      return;
+    }
+
+    // Weekly Rhythm Day Switch
+    const weekBtn = e.target.closest('[data-week-idx]');
+    if (weekBtn) {
+      activeWeekDay = Number(weekBtn.dataset.weekIdx);
+      renderWeek();
+      return;
+    }
+
+    // 30-Day Calendar Day Click
+    const calBtn = e.target.closest('[data-cal-day]');
+    if (calBtn) {
+      activeCalDay = Number(calBtn.dataset.calDay);
+      const pkg = PACKAGES.find(x => x.id === activePkgView) || PACKAGES[1];
+      updateCalPreview(pkg);
+      return;
+    }
+
+    // Package, Duration, Cart, Drawer Controls
+    const t = e.target.closest('[data-stage],[data-pick],[data-remove],[data-months],[data-open],[data-close],[data-go]');
+    if (!t) return;
+
+    if (t.dataset.stage) {
+      activePkgView = t.dataset.stage;
+      renderPlans();
+      const b = $('[data-stage="' + activePkgView + '"]');
+      if (b) b.focus({ preventScroll: true });
+    } else if (t.dataset.pick) {
+      activePkgView = t.dataset.pick;
+      state.pkg = t.dataset.pick;
+      saveState();
+      renderAll();
+      openSheet('cart');
+    } else if (t.dataset.remove) {
+      if (t.dataset.remove === 'pkg') state.pkg = null;
+      else delete state.addons[t.dataset.remove];
+      saveState();
+      renderAll();
+    } else if (t.dataset.months) {
+      state.months = Number(t.dataset.months) === 3 ? 3 : 1;
+      saveState();
+      renderAll();
+    } else if (t.hasAttribute('data-open')) {
+      openSheet(t.dataset.open);
+    } else if (t.hasAttribute('data-close')) {
+      closeSheet();
+    } else if (t.dataset.go) {
+      if (t.dataset.go === 'checkout' && calcCart().count === 0) return;
+      setView(t.dataset.go);
+    }
+  });
+
+  // Hover preview on 30-day calendar
+  document.addEventListener('mouseover', e => {
+    const calBtn = e.target.closest('[data-cal-day]');
+    if (!calBtn) return;
+    const idx = Number(calBtn.dataset.calDay);
+    if (idx === activeCalDay) return;
+    activeCalDay = idx;
+    const pkg = PACKAGES.find(x => x.id === activePkgView) || PACKAGES[1];
+    updateCalPreview(pkg);
+  });
+
+  // Add-on Checkbox Sync
+  document.addEventListener('change', e => {
+    const input = e.target.closest('[data-addon]');
+    if (!input) return;
+    if (input.checked) state.addons[input.dataset.addon] = true;
+    else delete state.addons[input.dataset.addon];
+    saveState();
+    updateAddonsUI();
+    renderCart();
+    if (!sheet.contains(input)) {
+      flash(input.checked ? 'Layanan masuk keranjang' : 'Layanan dihapus dari keranjang');
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  /* ========================================================================
+     APPLY CUSTOM BRAND CONFIG & DIRECT CONNECT LINKS
+     ======================================================================== */
+  function applyBrand() {
+    // Logo kustom (jika diisi)
+    if (CONFIG.logo) {
+      $$('.brand .brand-star').forEach(el => {
+        const img = document.createElement('img');
+        img.src = CONFIG.logo;
+        img.alt = '';
+        img.className = 'mark-img';
+        img.onerror = function () { this.style.display = 'none'; };
+        el.replaceWith(img);
+      });
+    }
+
+    // Foto Tentang Kami (jika diisi)
+    if (CONFIG.photo) {
+      const frame = $('#frame');
+      frame.textContent = '';
+      const img = document.createElement('img');
+      img.src = CONFIG.photo;
+      img.alt = 'Foto pendiri Wonderall';
+      img.onerror = function () {
+        frame.innerHTML = '<div class="monogram-art" aria-hidden="true"><span class="monogram-w">W</span><span class="monogram-sub">EST. WONDERALL</span></div>';
+      };
+      frame.appendChild(img);
+    }
+
+    // Paragraf cerita
+    const story = $('#story');
+    story.textContent = '';
+    (CONFIG.story || []).forEach(txt => {
+      const p = document.createElement('p');
+      p.textContent = txt;
+      story.appendChild(p);
+    });
+
+    // Tanda tangan pendiri (jika diisi)
+    if (CONFIG.founder) {
+      const sign = $('#sign');
+      sign.textContent = CONFIG.founder;
+      sign.hidden = false;
+    }
+
+    // Generate URL otomatis untuk Panel Direct Connect di Footer dari CONFIG
+    const waDigits = String(CONFIG.whatsapp || '').replace(/\D/g, '');
+    const waText = CONFIG.whatsappGreeting || 'Halo Wonderall! Aku mau tanya-tanya soal jasa kelola sosial media dong.';
+    const dcWa = $('#dcWa');
+    if (dcWa) {
+      dcWa.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waText);
+    }
+
+    const igRaw = String(CONFIG.instagram || 'wonderall.id').trim().replace(/^@/, '');
+    const dcIg = $('#dcIg');
+    if (dcIg) {
+      dcIg.href = 'https://www.instagram.com/' + encodeURIComponent(igRaw);
+      $('#dcIgHandle').textContent = '@' + igRaw;
+    }
+
+    const ttRaw = String(CONFIG.tiktok || 'wonderall.id').trim().replace(/^@/, '');
+    const dcTt = $('#dcTt');
+    if (dcTt) {
+      dcTt.href = 'https://www.tiktok.com/@' + encodeURIComponent(ttRaw);
+      $('#dcTtHandle').textContent = '@' + ttRaw;
+    }
+
+    const emailAddr = String(CONFIG.email || 'halo@wonderall.id').trim();
+    const dcMail = $('#dcMail');
+    if (dcMail) {
+      dcMail.href = 'mailto:' + encodeURIComponent(emailAddr) + '?subject=' + encodeURIComponent('Kolaborasi dengan Wonderall');
+      $('#dcMailLabel').textContent = emailAddr;
+    }
+  }
+
+  /* ========================================================================
+     SCROLL REVEAL (IntersectionObserver)
+     ======================================================================== */
+  function initReveal() {
+    const els = $$('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('in'));
+      return;
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(el => obs.observe(el));
+  }
+
+  /* ========================================================================
+     INITIALIZATION
+     ======================================================================== */
+  $('#addonsPage').innerHTML = ADDONS.map(addonCardHTML).join('');
+  $('#addonsCart').innerHTML = ADDONS.map(addonCardHTML).join('');
+  const minPrice = Math.min(...PACKAGES.map(p => p.price));
+  $('#minPrice').textContent = 'Mulai dari ' + rupiah(minPrice) + ' per bulan.';
+
+  applyBrand();
+  renderAll();
+  initReveal();
+})();
+</script>
+</body>
+</html>
